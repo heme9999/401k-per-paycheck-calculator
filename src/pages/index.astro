@@ -4,13 +4,24 @@ import FAQ, { FAQ_ITEMS } from '../components/FAQ.astro';
 import LimitsStrip from '../components/LimitsStrip.astro';
 import MaxOutTable from '../components/MaxOutTable.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
-import { SITE } from '../config/site';
+import { LIMITS } from '../config/limits';
+import { CURRENT_YEAR, SITE } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const limits = LIMITS[CURRENT_YEAR];
+const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+const fmtDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
 
 const webAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
-  name: '2027 401(k) Per Paycheck Calculator',
+  name: '401(k) Paycheck Calculator (2027 Limits)',
   url: SITE.url,
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',
@@ -38,17 +49,32 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="2027 401(k) Per Paycheck Calculator | Official IRS Limits"
-  description="Calculate your exact 2027 401(k) contribution per paycheck using official IRS Notice 2026-66 limits ($25,500 / $34,000 / $37,250). Handles 27 biweekly paychecks, prior-employer YTD, Roth catch-up rules, and employer match true-up."
+  title="401(k) Contribution Limits 2027 & 401(k) Paycheck Calculator"
+  description="Official 2027 401(k) contribution limits from IRS Notice 2026-66: $25,500 under 50, $34,000 at 50+, $37,250 at ages 60–63. Use the free 401(k) paycheck calculator to see exactly how much to contribute per paycheck."
   canonicalPath="/"
   hasCalculator={true}
   structuredData={[webAppSchema, faqSchema]}
 >
-  <h1>2027 401(k) Per Paycheck Calculator</h1>
+  <h1>401(k) Contribution Limits 2027 &amp; Paycheck Calculator</h1>
+  <div class="prose">
+    <p class="subtitle">
+      <strong>Short answer:</strong> The 2027 401(k) contribution limit is <strong>{fmt(limits.electiveDeferral)}</strong> (up from {fmt(limits.priorYearElectiveDeferral)} in 2026). Workers age 50–59 or 64+ can contribute up to <strong>{fmt(limits.electiveDeferral + limits.catchUp50)}</strong>, and workers age 60–63 up to <strong>{fmt(limits.electiveDeferral + limits.catchUp60to63)}</strong>.
+    </p>
+    <p class="hint">
+      Source: {limits.source}, published <time datetime={limits.published}>{fmtDate(limits.published)}</time> · Page updated <time datetime={SITE.lastUpdated}>{fmtDate(SITE.lastUpdated)}</time>
+    </p>
+  </div>
+
+  <section aria-labelledby="limits-glance-heading">
+    <h2 id="limits-glance-heading">2027 401(k) Limits at a Glance</h2>
+    <LimitsStrip />
+    <p class="hint">
+      Need the $75,000 Section 415(c) total and the 2026 comparison? See the <a href="/2027-401k-limits/">full 401(k) max contribution 2027 table</a>.
+    </p>
+  </section>
+
+  <h2 id="calculator-heading">401(k) Paycheck Calculator</h2>
   <p class="subtitle">Free · No signup · Calculated in your browser</p>
-
-  <LimitsStrip />
-
   <Calculator />
 
   <MaxOutTable />

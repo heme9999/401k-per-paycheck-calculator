@@ -9,7 +9,7 @@ test.describe('2027 401(k) Per-Paycheck Calculator smoke suite', () => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: '2027 401(k) Per Paycheck Calculator',
+        name: '401(k) Contribution Limits 2027 & Paycheck Calculator',
       }),
     ).toBeVisible();
 
@@ -19,7 +19,7 @@ test.describe('2027 401(k) Per-Paycheck Calculator smoke suite', () => {
     await expect(page.getByText('IRS Notice 2026-66').first()).toBeVisible();
 
     // Select Ages 60-63 via label click
-    await page.getByText('60–63 ($37.25k)').click();
+    await page.locator('label[for="age-60to63"]').click();
     await expect(page.locator('#results-region')).toContainText('$1,432.69');
 
     // Toggle 27 paychecks

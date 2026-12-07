@@ -3,10 +3,10 @@ import type { SupportedYear } from './limits';
 export const CURRENT_YEAR: SupportedYear = 2027;
 
 export const SITE = {
-  name: '2027 401(k) Per-Paycheck Calculator',
-  shortName: '2027 401(k) Calculator',
+  name: '2027 401(k) Limits & Paycheck Calculator',
+  shortName: '2027 401(k) Limits & Calculator',
   url: 'https://401k-per-paycheck-calculator.pages.dev',
-  lastUpdated: '2026-11-13',
+  lastUpdated: '2026-12-07',
   language: 'en-US',
 } as const;
 
@@ -19,7 +19,7 @@ export interface NavGuideLink {
 export const INNER_GUIDES: readonly NavGuideLink[] = [
   {
     href: '/2027-401k-limits/',
-    title: '2027 401(k) Contribution Limits',
+    title: '401(k) Max Contribution 2027 (Full Table)',
     summary: 'Official IRS Notice 2026-66 limits: $25,500 base, $34,000 at 50+, $37,250 at 60–63, and $75,000 total 415(c).',
   },
   {
