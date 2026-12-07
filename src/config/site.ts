@@ -5,10 +5,28 @@ export const CURRENT_YEAR: SupportedYear = 2027;
 export const SITE = {
   name: '2027 401(k) Limits & Paycheck Calculator',
   shortName: '2027 401(k) Limits & Calculator',
-  url: 'https://401k-per-paycheck-calculator.pages.dev',
+  // Single source of truth for the production origin: `site` in astro.config.mjs.
+  url: (import.meta.env.SITE ?? 'https://401k-per-paycheck-calculator.pages.dev').replace(/\/$/, ''),
   lastUpdated: '2026-12-07',
   language: 'en-US',
 } as const;
+
+/**
+ * Named author shown in page bylines and Article schema.
+ * Leave `name` null until a real person is attached; bylines then show
+ * only the review date and sources, never a placeholder name.
+ */
+export const AUTHOR: {
+  readonly name: string | null;
+  readonly role: string | null;
+  readonly url: string | null;
+} = {
+  name: null,
+  role: null,
+  url: null,
+};
+
+export const CALCULATOR_PATH = '/401k-paycheck-calculator/';
 
 export interface NavGuideLink {
   readonly href: string;

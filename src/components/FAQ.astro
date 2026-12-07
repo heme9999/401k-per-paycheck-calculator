@@ -57,11 +57,50 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     linkLabel: 'See how 401(k) contributions affect take-home pay',
   },
 ];
+
+/** Paycheck-mechanics questions for the standalone calculator page (no overlap with FAQ_ITEMS). */
+export const PAYCHECK_FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    question: 'What percentage of my paycheck do I need to max out my 401(k) in 2027?',
+    answer:
+      'Divide the 2027 limit by your annual gross salary. On a $100,000 salary, $25,500 is 25.5% of pay; on $150,000 it is 17%. If your payroll portal only accepts whole percentages, rounding up can hit the cap before December, which matters if your plan matches per paycheck without a year-end true-up.',
+    linkHref: '/how-much-401k-per-paycheck-to-max-out-2027/',
+    linkLabel: 'See the salary-percentage table',
+  },
+  {
+    question: 'Does a $500 pre-tax 401(k) contribution lower my paycheck by $500?',
+    answer:
+      'No. A pre-tax contribution lowers federal (and most state) income tax withholding, so take-home pay falls by less than the contribution. It does not lower Social Security or Medicare tax. Roth contributions are taxed now, so they reduce take-home pay dollar for dollar.',
+    linkHref: '/401k-take-home-pay-impact/',
+    linkLabel: 'How 401(k) contributions affect take-home pay',
+  },
+  {
+    question: 'I already contributed this year. How do I calculate the rest?',
+    answer:
+      'Subtract what you have already deferred in 2027, at this job and any prior employer, from your limit, then divide what is left by your remaining paychecks. Enter both amounts in the calculator and it does this to the cent, rounding regular paychecks down so you never go over.',
+    linkHref: '/401k-limit-changing-jobs/',
+    linkLabel: 'Worked example for a midyear job change',
+  },
+  {
+    question: 'Should I front-load my 401(k) early in the year?',
+    answer:
+      'Front-loading reaches the limit sooner, but if your employer matches per paycheck and your plan has no year-end true-up, you lose match on every paycheck after you stop contributing. Spreading contributions across all remaining paychecks avoids that.',
+    linkHref: '/401k-match-true-up/',
+    linkLabel: 'Employer match and true-up explained',
+  },
+];
+
+interface Props {
+  items?: readonly FaqItem[];
+  heading?: string;
+}
+
+const { items = FAQ_ITEMS, heading = 'Frequently Asked Questions' } = Astro.props;
 ---
 
 <section class="faq-list" aria-labelledby="faq-heading">
-  <h2 id="faq-heading">Frequently Asked Questions</h2>
-  {FAQ_ITEMS.map((item) => (
+  <h2 id="faq-heading">{heading}</h2>
+  {items.map((item) => (
     <details>
       <summary>{item.question}</summary>
       <div class="faq-answer">

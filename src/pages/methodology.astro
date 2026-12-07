@@ -1,48 +1,72 @@
 ---
+import Byline from '../components/Byline.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Calculation Methodology & Official Sources | 2027 401(k) Calculator"
-  description="How the 2027 401(k) paycheck calculator computes integer-cent schedules, final-paycheck adjustments, mandatory Roth catch-up splits, and true-up match estimates."
+  title="Methodology, Sources & Update Policy | 2027 401(k) Limits & Calculator"
+  description="Where every 2027 401(k) figure on this site comes from (IRS Notice 2026-66, Rev. Proc. 2026-35, SSA), how each one is checked, how the paycheck calculator rounds, and when pages are updated."
 >
   <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Calculation Methodology &amp; Official Sources</span>
+    <a href="/">Home</a> / <span>Methodology &amp; Sources</span>
   </nav>
   <article class="prose">
-    <h1>Calculation Methodology &amp; Official Sources</h1>
+    <h1>Methodology, Sources &amp; Update Policy</h1>
+    <Byline />
     <p class="subtitle">
-      <strong>Short answer:</strong> Every calculation runs locally in your browser using deterministic integer-cents arithmetic and official 2027 IRS and SSA figures.
+      <strong>Short answer:</strong> Every limit on this site is copied from the primary IRS or SSA document, not from news coverage or other calculators. The <a href="/">2027 401(k) contribution limits</a> come from IRS Notice 2026-66. The calculator runs in your browser using integer-cent arithmetic, so it never rounds you over a limit.
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/" style="text-decoration: none;">Back to Calculator →</a>
+      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Open the 401(k) Paycheck Calculator →</a>
     </div>
 
-    <h2>1. Integer-Cents &amp; Final-Paycheck Rounding</h2>
+    <h2 id="sources">1. Primary Sources</h2>
+    <ul>
+      <li><strong><a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener">IRS Notice 2026-66</a></strong> (announced in IR-2026-136, November 12, 2026): $25,500 elective deferral limit (section 402(g)), $8,500 age 50+ catch-up, $11,750 catch-up for ages 60–63, $75,000 section 415(c) limit, and the $155,000 Roth catch-up wage threshold.</li>
+      <li><strong><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35</a></strong> (November 5, 2026): 2027 federal income tax brackets and standard deductions ($16,600 single, $33,200 married filing jointly, $24,925 head of household), used only for take-home estimates.</li>
+      <li><strong><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA contribution and benefit base</a></strong> (announced October 14, 2026): $192,300 Social Security wage base for 2027.</li>
+      <li><strong><a href="https://www.law.cornell.edu/uscode/text/26/414" rel="noopener">IRC section 414(v)(2)(B)(i)</a></strong>: the ages 60–63 catch-up replaces, rather than adds to, the standard catch-up and ends at age 64.</li>
+      <li><strong><a href="https://www.ecfr.gov/current/title-26/section-1.451-2" rel="noopener">26 CFR 1.451-2</a></strong> (constructive receipt): wages and deferrals count in the year they are actually paid, which decides whether a January 1, 2027 payday belongs to 2027.</li>
+    </ul>
+
+    <h2 id="verification">2. How Figures Are Checked</h2>
+    <ul>
+      <li><strong>Against the source document, not secondary reporting.</strong> Each dollar limit is checked line by line against the text of the IRS notice or revenue procedure listed above, including the prior-year figure it replaces ($24,500 → $25,500, $8,000 → $8,500, $11,250 → $11,750, $72,000 → $75,000, $150,000 → $155,000).</li>
+      <li><strong>One configuration file.</strong> The calculator reads every limit from a single configuration file rather than repeating numbers in code, so a correction there flows into every calculation.</li>
+      <li><strong>Hand-checked anchor values.</strong> Automated tests pin known results, for example 25 × $980.76 + $981.00 = exactly $25,500.00 on a 26-paycheck biweekly schedule, and 27 biweekly / 53 weekly paydays when the first 2027 payday is January 1.</li>
+      <li><strong>Property-based tests.</strong> On every change, 300 randomly generated combinations of salary, pay frequency, age band, prior contributions, and Roth settings are run through the engine to confirm that the projected total never exceeds the applicable IRS limit, that the pre-tax and Roth portions always add up to the total, and that the $155,000 Roth catch-up rule is always applied when it should be.</li>
+    </ul>
+
+    <h2 id="updates">3. Update Policy</h2>
+    <p>
+      The IRS publishes the next year’s retirement-plan limits each fall (the 2027 limits came out on November 12, 2026). When it does, the limits configuration, the guides, and the tables are updated and re-checked against the new notice, and the “Updated” date at the top of each page changes. Between announcements, pages are revised when a rule changes or an error is found, and the date is updated whenever the content changes.
+    </p>
+
+    <h2>4. Integer-Cents &amp; Final-Paycheck Rounding</h2>
     <p>
       All dollar values are converted to integer cents before division. When dividing remaining annual room by remaining paychecks, the regular paycheck amount rounds <strong>down</strong> via <code>Math.floor(remainingCents / remainingPaychecks)</code>, and the exact remainder is added to the final paycheck. This guarantees the annual total equals the limit to the cent without ever exceeding it (e.g., 25 × $980.76 + $981.00 = $25,500.00).
     </p>
 
-    <h2>2. Pay-Date &amp; 27-Paycheck Rules</h2>
+    <h2>5. Pay-Date &amp; 27-Paycheck Rules</h2>
     <p>
-      Under <strong>26 CFR 1.451-2</strong> (constructive receipt), wages count in the calendar year they are actually paid. Because 2027 is not a leap year and January 1, 2027 is a Friday, biweekly schedules have 27 paydays (and weekly schedules have 53) only if the first 2027 payday falls on January 1, 2027.
+      Under <strong>26 CFR 1.451-2</strong> (constructive receipt), wages count in the calendar year they are actually paid. Because 2027 is not a leap year and January 1, 2027 is a Friday, biweekly schedules have 27 paydays (and weekly schedules have 53) only if the first 2027 payday falls on January 1, 2027. See <a href="/27-paychecks-401k-2027/">27 biweekly paychecks in 2027</a>.
     </p>
 
-    <h2>3. Mandatory Roth Catch-Up Rule</h2>
+    <h2>6. Mandatory Roth Catch-Up Rule</h2>
     <p>
-      Under SECURE 2.0 Section 603 (final regulations September 16, 2025, effective for taxable years beginning after December 31, 2026), if 2026 W-2 Box 3 FICA wages from the plan sponsor exceeded <strong>$155,000</strong>, any catch-up contributions above $25,500 are allocated as Roth.
+      Under SECURE 2.0 Section 603 (final regulations September 16, 2025, effective for taxable years beginning after December 31, 2026), if 2026 W-2 Box 3 FICA wages from the plan sponsor exceeded <strong>$155,000</strong>, any catch-up contributions above $25,500 are allocated as Roth. See the <a href="/roth-catch-up-high-earners/">$155,000 Roth catch-up rule</a>.
     </p>
 
-    <h2>4. Official Sources</h2>
-    <ul>
-      <li><strong>IRS Notice 2026-66 / IR-2026-136</strong> (Nov 12, 2026): $25,500 elective deferral, $8,500 age 50+ catch-up, $11,750 ages 60–63 super catch-up, $75,000 Section 415(c) limit, $155,000 Roth catch-up wage threshold, $7,500 IRA limit.</li>
-      <li><strong>IRC Section 414(v)(2)(B)(i)</strong>: Super catch-up replaces standard catch-up for ages 60–63; reverts at age 64.</li>
-      <li><strong>IRS Rev. Proc. 2026-35</strong> (Nov 5, 2026): 2027 federal income tax brackets and standard deductions.</li>
-      <li><strong>SSA 2027 Wage Base</strong> (Oct 14, 2026): $192,300 OASDI wage base ($11,922.60 max employee tax).</li>
-    </ul>
+    <h2>7. What the Calculator Does Not Do</h2>
+    <p>
+      It does not know your plan’s own rules (some plans cap deferrals below the IRS limit or only accept whole percentages), it does not model state-specific tax rules beyond the marginal rate you enter, and it does not give investment advice. Take-home estimates are approximations.
+    </p>
   </article>
+
+  <Disclaimer />
 
   <RelatedGuides excludeHref="/methodology/" />
 </BaseLayout>

@@ -1,5 +1,7 @@
 ---
 import RelatedGuides from '../components/RelatedGuides.astro';
+import Byline from '../components/Byline.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -12,12 +14,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </nav>
   <article class="prose">
     <h1>27 Biweekly &amp; 53 Weekly Paychecks in 2027</h1>
+    <Byline />
     <p class="subtitle">
       <strong>Short answer:</strong> 2027 is not a leap year and January 1, 2027 is a Friday. A biweekly schedule has <strong>27 paydays</strong> (and a weekly schedule has <strong>53 paydays</strong>) in 2027 <em>only</em> if your first 2027 payday is Friday, January 1, 2027.
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/" style="text-decoration: none;">Check 27 vs. 26 Paychecks in the Calculator →</a>
+      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Check 27 vs. 26 Paychecks in the Calculator →</a>
     </div>
 
     <h2>Why the January 1 Holiday Matters (Constructive Receipt)</h2>
@@ -35,7 +38,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><strong>50–59 &amp; 64+ ($34,000):</strong> $1,307.69 (26 paychecks) vs. <strong>$1,259.25*</strong> (27 paychecks)</li>
       <li><strong>Ages 60–63 ($37,250):</strong> $1,432.69 (26 paychecks) vs. <strong>$1,379.62*</strong> (27 paychecks)</li>
     </ul>
+    <p>
+      These amounts are based on the <a href="/">2027 401(k) contribution limits</a> from IRS Notice 2026-66. Weekly, semi-monthly, and monthly amounts are in <a href="/how-much-401k-per-paycheck-to-max-out-2027/">how much to contribute per paycheck to max out</a>.
+    </p>
   </article>
+
+  <Disclaimer />
 
   <RelatedGuides excludeHref="/27-paychecks-401k-2027/" />
 </BaseLayout>

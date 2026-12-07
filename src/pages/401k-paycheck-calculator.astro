@@ -1,0 +1,90 @@
+---
+import Byline from '../components/Byline.astro';
+import Calculator from '../components/Calculator.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import FAQ, { PAYCHECK_FAQ_ITEMS } from '../components/FAQ.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
+import { LIMITS } from '../config/limits';
+import { CALCULATOR_PATH, CURRENT_YEAR, SITE } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const limits = LIMITS[CURRENT_YEAR];
+const fmt = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: '401(k) Paycheck Calculator (2027)',
+  url: `${SITE.url}${CALCULATOR_PATH}`,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  dateModified: SITE.lastUpdated,
+  description:
+    'Free 401(k) paycheck calculator using official 2027 IRS limits (IRS Notice 2026-66). Shows exactly how much to contribute per paycheck for weekly, biweekly, semi-monthly, and monthly pay, including 27-paycheck years, prior-employer contributions, Roth catch-up rules, and employer match true-up.',
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: PAYCHECK_FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title="401(k) Paycheck Calculator 2027 | How Much to Contribute Per Paycheck"
+  description="Free 401(k) paycheck calculator with official 2027 IRS limits. Enter your salary and pay schedule to see exactly how much to contribute per paycheck to max out $25,500, $34,000, or $37,250 without going over."
+  hasCalculator={true}
+  structuredData={[webAppSchema, faqSchema]}
+>
+  <nav aria-label="Breadcrumb" class="breadcrumb">
+    <a href="/">Home</a> / <span>401(k) Paycheck Calculator</span>
+  </nav>
+
+  <h1>401(k) Paycheck Calculator</h1>
+  <Byline />
+  <div class="prose">
+    <p class="subtitle">
+      Enter your salary and pay schedule to see exactly how much to put in your 401(k) each paycheck to reach the
+      {' '}<a href="/">2027 401(k) contribution limit</a> ({fmt(limits.electiveDeferral)} under 50,
+      {' '}{fmt(limits.electiveDeferral + limits.catchUp50)} at 50+, {fmt(limits.electiveDeferral + limits.catchUp60to63)} at 60–63) without going a cent over.
+    </p>
+  </div>
+  <p class="subtitle">Free · No signup · Calculated in your browser</p>
+
+  <Calculator />
+
+  <section class="prose" aria-labelledby="how-to-use-heading">
+    <h2 id="how-to-use-heading">How to Use This 401(k) Paycheck Calculator</h2>
+    <ol>
+      <li><strong>Pick your pay frequency</strong> (weekly, biweekly, semi-monthly, or monthly). If your first 2027 payday is January 1, tick the extra-paycheck box: see <a href="/27-paychecks-401k-2027/">27 biweekly paychecks in 2027</a>.</li>
+      <li><strong>Choose your age band.</strong> Catch-up eligibility depends on the age you reach by December 31, 2027: <a href="/401k-catch-up-2027/">$8,500 at 50+</a>, or <a href="/401k-super-catch-up-60-63-2027/">$11,750 at ages 60–63</a>.</li>
+      <li><strong>Enter what you have already contributed</strong> this year, including at a <a href="/401k-limit-changing-jobs/">prior employer</a>. The limit is per person, not per plan.</li>
+      <li><strong>Read your per-paycheck amount.</strong> Regular paychecks round down to the cent and the final paycheck absorbs the remainder, so your year-end total lands exactly on the limit.</li>
+    </ol>
+  </section>
+
+  <section class="prose" aria-labelledby="how-calc-heading">
+    <h2 id="how-calc-heading">How It’s Calculated</h2>
+    <p>
+      All dollar math runs in integer cents so rounding never pushes you over the IRS limit. When your remaining room does not divide evenly across remaining paychecks (for example, $25,500 ÷ 26 = $980.769…), the regular paycheck rounds down to $980.76 and the final paycheck adds the remaining $0.24 ($981.00) so your year-end total is exact.
+    </p>
+    <p>
+      <a href="/methodology/">Read the full calculation methodology &amp; IRS sources →</a>
+    </p>
+  </section>
+
+  <FAQ items={PAYCHECK_FAQ_ITEMS} heading="401(k) Paycheck Questions" />
+
+  <Disclaimer />
+
+  <RelatedGuides />
+</BaseLayout>

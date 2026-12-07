@@ -1,0 +1,27 @@
+---
+import { LIMITS } from '../config/limits';
+import { AUTHOR, CURRENT_YEAR, SITE } from '../config/site';
+
+const limits = LIMITS[CURRENT_YEAR];
+const updated = new Date(`${SITE.lastUpdated}T12:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+const noticeName = limits.source.split(' / ')[0];
+---
+
+<p class="byline">
+  {AUTHOR.name && (
+    <>
+      By{' '}
+      {AUTHOR.url ? <a href={AUTHOR.url} rel="author">{AUTHOR.name}</a> : <span>{AUTHOR.name}</span>}
+      {AUTHOR.role && <span>, {AUTHOR.role}</span>}
+      {' · '}
+    </>
+  )}
+  Updated <time datetime={SITE.lastUpdated}>{updated}</time>
+  {' · '}Figures checked against {noticeName}
+  {' · '}<a href="/methodology/#verification">How we verify</a>
+</p>

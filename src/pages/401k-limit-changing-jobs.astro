@@ -1,5 +1,7 @@
 ---
 import RelatedGuides from '../components/RelatedGuides.astro';
+import Byline from '../components/Byline.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -13,12 +15,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <article class="prose">
     <h1>401(k) Limits When Changing Jobs Midyear in 2027</h1>
+    <Byline />
     <p class="subtitle">
       <strong>Short answer:</strong> The $25,500 employee elective deferral limit ($34,000 at 50+, $37,250 at 60–63) is an <strong>individual per-person limit</strong> across all 401(k) plans in 2027, not a per-employer limit.
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/" style="text-decoration: none;">Enter Prior-Employer YTD in the Calculator →</a>
+      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Enter Prior-Employer YTD in the Calculator →</a>
     </div>
 
     <h2>Worked Example (Under 50, Changing Jobs in July)</h2>
@@ -33,10 +36,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>How to Set Your New Paycheck Amount</h2>
     <ol>
       <li>Check your final pay stub from your prior employer for 2027 Box 12 (Code D for pre-tax, Code AA for Roth) elective deferrals.</li>
-      <li>Open section <strong>C. Changed jobs or starting midyear?</strong> in the calculator and enter that amount in <strong>Prior employer in 2027</strong>.</li>
+      <li>Open section <strong>C. Changed jobs or starting midyear?</strong> in the <a href="/401k-paycheck-calculator/">401(k) paycheck calculator</a> and enter that amount in <strong>Prior employer in 2027</strong>.</li>
       <li>Confirm your exact number of remaining 2027 paychecks at your new job. Already over $25,500? Read <a href="/401k-excess-contribution-fix/">how to fix an excess 401(k) contribution before April 15</a>.</li>
     </ol>
+    <p>
+      Each employer calculates its own match. If you will reach your limit before December at the new job, check <a href="/401k-match-true-up/">whether the new plan has a match true-up</a>. Age-band limits are listed on the <a href="/">2027 401(k) contribution limits</a> page.
+    </p>
   </article>
+
+  <Disclaimer />
 
   <RelatedGuides excludeHref="/401k-limit-changing-jobs/" />
 </BaseLayout>

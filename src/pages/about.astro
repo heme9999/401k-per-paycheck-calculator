@@ -1,4 +1,5 @@
 ---
+import Byline from '../components/Byline.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -11,12 +12,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </nav>
   <article class="prose">
     <h1>About This Calculator</h1>
+    <Byline />
     <p class="subtitle">
       The <strong>2027 401(k) Limits &amp; Paycheck Calculator</strong> is a free, single-purpose financial arithmetic tool designed to help US employees set accurate per-paycheck 401(k) deferrals for the 2027 tax year.
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/" style="text-decoration: none;">Back to Calculator →</a>
+      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Open the 401(k) Paycheck Calculator →</a>
     </div>
 
     <h2>Why We Built It</h2>
@@ -26,10 +28,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>Sources &amp; Update Policy</h2>
     <p>
-      Every dollar limit on this site comes from primary sources: IRS Notice 2026-66 / IR-2026-136 (November 12, 2026) for the 2027 401(k) limits, Rev. Proc. 2026-35 for 2027 tax brackets, and the Social Security Administration’s 2027 wage base announcement. See the <a href="/methodology/">methodology page</a> for the full source list and calculation rules.
+      Every dollar limit on this site is taken from the primary document: <a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener">IRS Notice 2026-66</a> (November 12, 2026) for the <a href="/">2027 401(k) contribution limits</a>, <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">Rev. Proc. 2026-35</a> for 2027 tax brackets, and the Social Security Administration’s 2027 wage base announcement. News articles and other calculators are never used as a source.
     </p>
     <p>
-      Limits are re-checked when the IRS publishes the following year’s figures (typically in November), and each page shows its last-updated date in the footer.
+      Limits are re-checked against the new IRS notice each fall when the following year’s figures are published, and the “Updated” date at the top of each page changes whenever its content does. The <a href="/methodology/#verification">methodology page</a> describes how each figure is checked and how the calculator is tested.
+    </p>
+
+    <h2>Independence</h2>
+    <p>
+      This site is independent. It is not affiliated with the IRS, any employer, plan administrator, or financial institution, and it is not paid to recommend any product.
     </p>
 
     <h2>Disclaimer</h2>

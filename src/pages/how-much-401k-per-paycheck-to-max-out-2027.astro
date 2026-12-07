@@ -1,5 +1,7 @@
 ---
 import RelatedGuides from '../components/RelatedGuides.astro';
+import Byline from '../components/Byline.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const salaryRows = [
@@ -22,12 +24,13 @@ const salaryRows = [
 
   <article class="prose">
     <h1>How Much 401(k) Per Paycheck to Max Out in 2027</h1>
+    <Byline />
     <p class="subtitle">
-      <strong>Short answer:</strong> For a standard 26-paycheck biweekly schedule, maxing out the $25,500 limit takes <strong>$980.76</strong> per paycheck for 25 paychecks and <strong>$981.00</strong> on the final paycheck (or $1,307.69 for age 50+, and $1,432.69 for ages 60–63).
+      <strong>Short answer:</strong> For a standard 26-paycheck biweekly schedule, maxing out the $25,500 <a href="/">2027 401(k) contribution limit</a> takes <strong>$980.76</strong> per paycheck for 25 paychecks and <strong>$981.00</strong> on the final paycheck (or $1,307.69 for <a href="/401k-catch-up-2027/">age 50+</a>, and $1,432.69 for <a href="/401k-super-catch-up-60-63-2027/">ages 60–63</a>).
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/" style="text-decoration: none;">Customize for Your Remaining Paychecks →</a>
+      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Customize for Your Remaining Paychecks →</a>
     </div>
 
     <h2>What Percentage of Salary Maxes Out 2027 Limits?</h2>
@@ -65,6 +68,8 @@ const salaryRows = [
       Dividing $25,500 by 26 gives $980.76923…. Rounding up to $980.77 × 26 equals $25,500.02—two cents over the statutory limit. Rounding the regular paycheck down to $980.76 and adjusting the final paycheck to $981.00 hits $25,500.00 to the penny. See also <a href="/27-paychecks-401k-2027/">how 27-paycheck years work in 2027</a>.
     </p>
   </article>
+
+  <Disclaimer />
 
   <RelatedGuides excludeHref="/how-much-401k-per-paycheck-to-max-out-2027/" />
 </BaseLayout>

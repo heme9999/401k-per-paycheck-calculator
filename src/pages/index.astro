@@ -1,11 +1,12 @@
 ---
-import Calculator from '../components/Calculator.astro';
+import Byline from '../components/Byline.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import FAQ, { FAQ_ITEMS } from '../components/FAQ.astro';
 import LimitsStrip from '../components/LimitsStrip.astro';
 import MaxOutTable from '../components/MaxOutTable.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
 import { LIMITS } from '../config/limits';
-import { CURRENT_YEAR, SITE } from '../config/site';
+import { CALCULATOR_PATH, CURRENT_YEAR, SITE } from '../config/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const limits = LIMITS[CURRENT_YEAR];
@@ -17,22 +18,6 @@ const fmtDate = (iso: string) =>
     day: 'numeric',
     timeZone: 'UTC',
   });
-
-const webAppSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: '401(k) Paycheck Calculator (2027 Limits)',
-  url: SITE.url,
-  applicationCategory: 'FinanceApplication',
-  operatingSystem: 'All',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  description:
-    'Free 2027 401(k) per-paycheck calculator using official IRS Notice 2026-66 limits ($25,500 base, $34,000 at 50+, $37,250 at 60-63). Supports 27-paycheck years, midyear job changes, employer match true-up, and Roth catch-up rules.',
-};
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -46,22 +31,37 @@ const faqSchema = {
     },
   })),
 };
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '401(k) Contribution Limits 2027',
+  url: `${SITE.url}/`,
+  datePublished: limits.published,
+  dateModified: SITE.lastUpdated,
+  citation: limits.source,
+};
 ---
 
 <BaseLayout
-  title="401(k) Contribution Limits 2027 & 401(k) Paycheck Calculator"
-  description="Official 2027 401(k) contribution limits from IRS Notice 2026-66: $25,500 under 50, $34,000 at 50+, $37,250 at ages 60–63. Use the free 401(k) paycheck calculator to see exactly how much to contribute per paycheck."
+  title="401(k) Contribution Limits 2027 | Official IRS Notice 2026-66"
+  description="Official 2027 401(k) contribution limits from IRS Notice 2026-66: $25,500 under 50, $34,000 at 50+, $37,250 at ages 60–63. Plus per-paycheck max-out amounts and a free 401(k) paycheck calculator."
   canonicalPath="/"
-  hasCalculator={true}
-  structuredData={[webAppSchema, faqSchema]}
+  structuredData={[webPageSchema, faqSchema]}
 >
-  <h1>401(k) Contribution Limits 2027 &amp; Paycheck Calculator</h1>
+  <script is:inline>
+    // Calculator share links used to point at "/#freq=…"; the calculator now lives on its own page.
+    if (/(^#|&)freq=/.test(location.hash)) location.replace('/401k-paycheck-calculator/' + location.hash);
+  </script>
+
+  <h1>401(k) Contribution Limits 2027</h1>
+  <Byline />
   <div class="prose">
     <p class="subtitle">
       <strong>Short answer:</strong> The 2027 401(k) contribution limit is <strong>{fmt(limits.electiveDeferral)}</strong> (up from {fmt(limits.priorYearElectiveDeferral)} in 2026). Workers age 50–59 or 64+ can contribute up to <strong>{fmt(limits.electiveDeferral + limits.catchUp50)}</strong>, and workers age 60–63 up to <strong>{fmt(limits.electiveDeferral + limits.catchUp60to63)}</strong>.
     </p>
     <p class="hint">
-      Source: {limits.source}, published <time datetime={limits.published}>{fmtDate(limits.published)}</time> · Page updated <time datetime={SITE.lastUpdated}>{fmtDate(SITE.lastUpdated)}</time>
+      Source: <a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener">{limits.source}</a>, published <time datetime={limits.published}>{fmtDate(limits.published)}</time>
     </p>
   </div>
 
@@ -70,26 +70,23 @@ const faqSchema = {
     <LimitsStrip />
     <p class="hint">
       Need the $75,000 Section 415(c) total and the 2026 comparison? See the <a href="/2027-401k-limits/">full 401(k) max contribution 2027 table</a>.
+      Catch-up rules: <a href="/401k-catch-up-2027/">age 50+</a> · <a href="/401k-super-catch-up-60-63-2027/">ages 60–63</a> · <a href="/roth-catch-up-high-earners/">$155,000 Roth rule</a>.
     </p>
   </section>
 
-  <h2 id="calculator-heading">401(k) Paycheck Calculator</h2>
-  <p class="subtitle">Free · No signup · Calculated in your browser</p>
-  <Calculator />
+  <section class="calc-entry" aria-labelledby="calculator-entry-heading">
+    <h2 id="calculator-entry-heading">401(k) Paycheck Calculator</h2>
+    <p>
+      Turn the 2027 limit into an exact per-paycheck amount for your pay schedule, age, and what you have already contributed this year.
+    </p>
+    <a class="btn btn-primary" href={CALCULATOR_PATH} style="text-decoration: none;">Open the 401(k) paycheck calculator →</a>
+  </section>
 
   <MaxOutTable />
 
-  <section class="prose" aria-labelledby="how-calc-heading">
-    <h2 id="how-calc-heading">How It’s Calculated</h2>
-    <p>
-      All dollar math runs in integer cents so rounding never pushes you over the IRS limit. When your remaining room does not divide evenly across remaining paychecks (for example, $25,500 ÷ 26 = $980.769…), the regular paycheck rounds down to $980.76 and the final paycheck adds the remaining $0.24 ($981.00) so your year-end total is exact.
-    </p>
-    <p>
-      <a href="/methodology/">Read the full calculation methodology &amp; IRS sources →</a>
-    </p>
-  </section>
-
   <FAQ />
+
+  <Disclaimer />
 
   <RelatedGuides />
 </BaseLayout>

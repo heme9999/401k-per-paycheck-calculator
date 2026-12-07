@@ -1,0 +1,16 @@
+---
+import { LIMITS } from '../config/limits';
+import { CURRENT_YEAR } from '../config/site';
+
+const limits = LIMITS[CURRENT_YEAR];
+---
+
+<aside class="disclaimer" aria-label="Disclaimer">
+  <p>
+    <strong>Not financial advice.</strong> This page is general educational information about
+    {' '}{CURRENT_YEAR} IRS limits ({limits.source}), not tax, legal, or investment advice. Your plan’s
+    own rules (its Summary Plan Description) can be stricter than the IRS maximums, and your
+    situation may differ. Confirm with your plan administrator or a qualified tax professional
+    before changing your contributions. <a href="/methodology/">Sources &amp; methodology</a>.
+  </p>
+</aside>
