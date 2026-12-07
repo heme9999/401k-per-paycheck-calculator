@@ -52,6 +52,13 @@ test.describe('2027 401(k) Per-Paycheck Calculator smoke suite', () => {
     expect(robots).toMatch(/Sitemap: https:\/\/.+\/sitemap\.xml/);
   });
 
+  test('unknown URLs return a real 404, not the homepage', async ({ page }) => {
+    const res = await page.goto('/this-page-does-not-exist/');
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: 'Page Not Found' })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  });
+
   test('keyboard navigation works on segmented controls and mobile sticky bar renders', async ({
     page,
     isMobile,

@@ -3,7 +3,9 @@ import { SITE } from '../config/site';
 
 // Every .astro page in src/pages becomes a sitemap entry, so new pages are
 // picked up automatically. Utility pages are listed last.
-const pageFiles = Object.keys(import.meta.glob('./**/*.astro'));
+const pageFiles = Object.keys(import.meta.glob('./**/*.astro')).filter(
+  (file) => !/\/(404|500)\.astro$/.test(file),
+);
 const LAST = ['/methodology/', '/about/', '/privacy/'];
 
 function toPath(file: string): string {
