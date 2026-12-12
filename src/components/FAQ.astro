@@ -6,48 +6,56 @@ export interface FaqItem {
   readonly linkLabel: string;
 }
 
+/** Homepage (calculator) FAQ: per-paycheck mechanics first. Visible text = FAQPage schema text. */
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
-    question: 'What is the 2027 401(k) contribution limit?',
+    question: 'How much should I contribute per paycheck to max out my 401(k) in 2027?',
     answer:
-      'Per IRS Notice 2026-66 (published November 12, 2026), the 2027 employee elective deferral limit is $25,500, up from $24,500 in 2026. Including catch-up contributions, employees age 50–59 or 64+ can contribute up to $34,000, and employees age 60–63 can contribute up to $37,250.',
-    linkHref: '/2027-401k-limits/',
-    linkLabel: 'Full 2027 401(k) limits breakdown',
-  },
-  {
-    question: 'How much should I contribute per paycheck to max out in 2027?',
-    answer:
-      'On a standard 26-paycheck biweekly schedule, maxing out $25,500 requires $980.76 per paycheck for the first 25 paychecks and $981.00 on the final paycheck. Using $980.77 for all 26 paychecks would total $25,500.02, exceeding the limit by $0.02.',
+      'On a standard 26-paycheck biweekly schedule, maxing out the $25,500 limit takes $980.76 per paycheck for the first 25 paychecks and $981.00 on the final paycheck. Using $980.77 for all 26 paychecks would total $25,500.02, two cents over the limit.',
     linkHref: '/how-much-401k-per-paycheck-to-max-out-2027/',
-    linkLabel: 'See all pay frequency max-out schedules',
+    linkLabel: 'See max-out amounts for every pay frequency',
   },
   {
-    question: 'How does the ages 60–63 super catch-up work in 2027?',
+    question: 'What percentage of my paycheck do I need to max out my 401(k) in 2027?',
     answer:
-      'If you attain age 60, 61, 62, or 63 by December 31, 2027, your catch-up limit is $11,750 instead of the standard $8,500 catch-up—bringing your employee limit to $37,250. The super catch-up replaces the standard catch-up rather than stacking on top of it, and at age 64 it drops back to $8,500.',
-    linkHref: '/401k-super-catch-up-60-63-2027/',
-    linkLabel: 'Read the ages 60–63 super catch-up rules',
-  },
-  {
-    question: 'Who must make Roth catch-up contributions in 2027?',
-    answer:
-      'Under SECURE 2.0 Section 603 (effective for taxable years beginning after December 31, 2026), participants whose prior-year FICA wages (W-2 Box 3) from the plan sponsor exceeded $155,000 in 2026 must make catch-up contributions as Roth. If you had no FICA wages with that employer, the rule does not apply.',
-    linkHref: '/roth-catch-up-high-earners/',
-    linkLabel: 'Learn about the $155,000 Roth catch-up rule',
+      'Divide the 2027 limit by your annual gross salary. On a $100,000 salary, $25,500 is 25.5% of pay; on $150,000 it is 17%. If your payroll portal only accepts whole percentages, rounding up can hit the cap before December, which matters if your plan matches per paycheck without a year-end true-up.',
+    linkHref: '/how-much-401k-per-paycheck-to-max-out-2027/',
+    linkLabel: 'See the salary-percentage table',
   },
   {
     question: 'Why might I have 27 biweekly or 53 weekly paychecks in 2027?',
     answer:
-      'January 1, 2027 falls on a Friday, so biweekly or weekly schedules whose first 2027 payday lands on January 1 will have 27 biweekly or 53 weekly paydays in 2027. Because January 1 is a federal holiday, some employers shift that payday to December 31, 2026—which counts as 2026 income under constructive receipt (26 CFR 1.451-2).',
+      'January 1, 2027 falls on a Friday, so biweekly or weekly schedules whose first 2027 payday lands on January 1 will have 27 biweekly or 53 weekly paydays in 2027. Because January 1 is a federal holiday, some employers shift that payday to December 31, 2026, which counts as 2026 income under constructive receipt (26 CFR 1.451-2).',
     linkHref: '/27-paychecks-401k-2027/',
     linkLabel: 'Check your 2027 payday count',
   },
   {
     question: 'Do 401(k) contributions at a prior job count toward my 2027 limit?',
     answer:
-      'Yes. The $25,500 elective deferral limit (and applicable catch-up limit) is per person across all employers in 2027, not per plan. Always subtract what you already contributed at a prior employer this year before setting your new paycheck amount.',
+      'Yes. The $25,500 elective deferral limit (and applicable catch-up limit) is per person across all employers in 2027, not per plan. Add what you already contributed at a prior employer to your year-to-date total before setting your new paycheck amount.',
     linkHref: '/401k-limit-changing-jobs/',
     linkLabel: 'How to handle 401(k) limits when changing jobs',
+  },
+  {
+    question: 'Should I front-load my 401(k) early in the year?',
+    answer:
+      'Front-loading reaches the limit sooner, but if your employer matches per paycheck and your plan has no year-end true-up, you lose match on every paycheck after you stop contributing. Spreading contributions across all remaining paychecks avoids that.',
+    linkHref: '/401k-match-true-up/',
+    linkLabel: 'Employer match and true-up explained',
+  },
+  {
+    question: 'How does the ages 60–63 super catch-up work in 2027?',
+    answer:
+      'If you attain age 60, 61, 62, or 63 by December 31, 2027, your catch-up limit is $11,750 instead of the standard $8,500, bringing your employee limit to $37,250. The super catch-up replaces the standard catch-up rather than stacking on top of it, and at age 64 it drops back to $8,500.',
+    linkHref: '/401k-super-catch-up-60-63-2027/',
+    linkLabel: 'Read the ages 60–63 super catch-up rules',
+  },
+  {
+    question: 'Who must make Roth catch-up contributions in 2027?',
+    answer:
+      'Participants age 50 or older whose 2026 FICA wages (W-2 Box 3) from the employer sponsoring the plan exceeded $155,000 must make any 2027 catch-up contributions as Roth. The requirement comes from SECURE 2.0 Section 603 and has applied since 2026, when the threshold was $150,000; 2027 is the first year the IRS final regulations generally apply. If you had no FICA wages from that employer in 2026, the rule does not apply.',
+    linkHref: '/roth-catch-up-high-earners/',
+    linkLabel: 'Learn about the $155,000 Roth catch-up rule',
   },
   {
     question: 'Do pre-tax 401(k) contributions reduce Social Security or Medicare taxes?',
@@ -58,35 +66,21 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
 ];
 
-/** Paycheck-mechanics questions for the standalone calculator page (no overlap with FAQ_ITEMS). */
-export const PAYCHECK_FAQ_ITEMS: readonly FaqItem[] = [
+/** FAQ for the /2027-401k-limits/ page. */
+export const LIMITS_FAQ_ITEMS: readonly FaqItem[] = [
   {
-    question: 'What percentage of my paycheck do I need to max out my 401(k) in 2027?',
+    question: 'What is the 2027 401(k) contribution limit?',
     answer:
-      'Divide the 2027 limit by your annual gross salary. On a $100,000 salary, $25,500 is 25.5% of pay; on $150,000 it is 17%. If your payroll portal only accepts whole percentages, rounding up can hit the cap before December, which matters if your plan matches per paycheck without a year-end true-up.',
-    linkHref: '/how-much-401k-per-paycheck-to-max-out-2027/',
-    linkLabel: 'See the salary-percentage table',
+      'Per IRS Notice 2026-66 (published November 12, 2026), the 2027 employee elective deferral limit is $25,500, up from $24,500 in 2026. Including catch-up contributions, employees age 50–59 or 64+ can contribute up to $34,000, and employees age 60–63 can contribute up to $37,250.',
+    linkHref: '/',
+    linkLabel: 'Turn your limit into a per-paycheck amount',
   },
   {
-    question: 'Does a $500 pre-tax 401(k) contribution lower my paycheck by $500?',
+    question: 'Does the $75,000 limit include employer contributions?',
     answer:
-      'No. A pre-tax contribution lowers federal (and most state) income tax withholding, so take-home pay falls by less than the contribution. It does not lower Social Security or Medicare tax. Roth contributions are taxed now, so they reduce take-home pay dollar for dollar.',
-    linkHref: '/401k-take-home-pay-impact/',
-    linkLabel: 'How 401(k) contributions affect take-home pay',
-  },
-  {
-    question: 'I already contributed this year. How do I calculate the rest?',
-    answer:
-      'Subtract what you have already deferred in 2027, at this job and any prior employer, from your limit, then divide what is left by your remaining paychecks. Enter both amounts in the calculator and it does this to the cent, rounding regular paychecks down so you never go over.',
-    linkHref: '/401k-limit-changing-jobs/',
-    linkLabel: 'Worked example for a midyear job change',
-  },
-  {
-    question: 'Should I front-load my 401(k) early in the year?',
-    answer:
-      'Front-loading reaches the limit sooner, but if your employer matches per paycheck and your plan has no year-end true-up, you lose match on every paycheck after you stop contributing. Spreading contributions across all remaining paychecks avoids that.',
+      'Yes. The 2027 Section 415(c) limit of $75,000 covers employee deferrals, employer matching and profit-sharing contributions, and after-tax contributions combined. Catch-up contributions do not count toward it, so total additions can reach $83,500 at age 50+ or $86,750 at ages 60–63.',
     linkHref: '/401k-match-true-up/',
-    linkLabel: 'Employer match and true-up explained',
+    linkLabel: 'How employer match and true-up work',
   },
 ];
 

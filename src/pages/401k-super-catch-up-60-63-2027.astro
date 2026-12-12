@@ -2,6 +2,7 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,9 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="2027 401(k) Super Catch-Up for Ages 60–63 ($11,750 Limit)"
   description="How the SECURE 2.0 super catch-up works in 2027: $11,750 replaces the $8,500 catch-up for ages 60, 61, 62, and 63, bringing the total employee limit to $37,250."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Ages 60–63 Super Catch-Up</span>
-  </nav>
+  <Breadcrumb label="Ages 60–63 Super Catch-Up" />
   <article class="prose">
     <h1>2027 401(k) Super Catch-Up for Ages 60–63</h1>
     <Byline />
@@ -20,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Calculate Your Ages 60–63 Paycheck →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Calculate Your Ages 60–63 Paycheck →</a>
     </div>
 
     <h2>Replaces—Does Not Stack With—the $8,500 Catch-Up</h2>
@@ -34,12 +33,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><strong>Age 64+:</strong> $25,500 + $8,500 = $34,000 total (drops back to standard catch-up)</li>
     </ul>
     <p>
-      If your 2026 FICA wages from the employer sponsoring your plan exceeded $155,000, the $11,750 catch-up must go in as Roth: see the <a href="/roth-catch-up-high-earners/">mandatory Roth catch-up rule</a>. All age bands are compared on the <a href="/">2027 401(k) contribution limits</a> page.
+      If your 2026 FICA wages from the employer sponsoring your plan exceeded $155,000, the $11,750 catch-up must go in as Roth: see the <a href="/roth-catch-up-high-earners/">mandatory Roth catch-up rule</a>. All age bands are compared on the <a href="/2027-401k-limits/">2027 401(k) contribution limits</a> page.
     </p>
 
     <h2>Per-Paycheck Max-Out Amounts for $37,250</h2>
     <p>
-      Full-year amounts below; for a partial year or prior contributions, use the <a href="/401k-paycheck-calculator/">401(k) paycheck calculator</a>.
+      Full-year amounts below; for a partial year or prior contributions, use the <a href="/">401(k) per paycheck calculator</a>.
     </p>
     <ul>
       <li><strong>Biweekly (26 paychecks):</strong> $1,432.69 per paycheck</li>

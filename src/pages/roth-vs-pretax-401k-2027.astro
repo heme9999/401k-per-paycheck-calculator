@@ -2,6 +2,7 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,9 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Roth vs. Pre-Tax 401(k) in 2027: How to Decide"
   description="How to split 2027 401(k) contributions between pre-tax and Roth using 2027 federal tax brackets (Rev. Proc. 2026-35) and the $155,000 mandatory Roth catch-up rule."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Roth vs. Pre-Tax 401(k) in 2027</span>
-  </nav>
+  <Breadcrumb label="Roth vs. Pre-Tax 401(k) in 2027" />
 
   <article class="prose">
     <h1>Roth vs. Pre-Tax 401(k) in 2027</h1>
@@ -21,7 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Model Your Roth / Pre-Tax Split →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Model Your Roth / Pre-Tax Split →</a>
     </div>
 
     <h2>When Pre-Tax Usually Wins</h2>
@@ -39,7 +38,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>Can You Split Both in the Same Year?</h2>
     <p>
-      Yes. The <strong>$25,500</strong> base <a href="/">2027 401(k) contribution limit</a> ($34,000 at 50+, $37,250 at 60–63) is a combined cap across pre-tax and Roth deferrals. See also <a href="/401k-take-home-pay-impact/">how pre-tax vs. Roth affects take-home pay</a>.
+      Yes. The <strong>$25,500</strong> base <a href="/2027-401k-limits/">2027 401(k) contribution limit</a> ($34,000 at 50+, $37,250 at 60–63) is a combined cap across pre-tax and Roth deferrals. See also <a href="/401k-take-home-pay-impact/">how pre-tax vs. Roth affects take-home pay</a>.
     </p>
   </article>
 

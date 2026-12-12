@@ -1,5 +1,10 @@
 import { formatCents, formatPercent } from '../engine/money';
-import type { CalculationResult, ResolvedAgeBand } from '../engine/types';
+import type {
+  CalculationResult,
+  ResolvedAgeBand,
+  TrueUpStatus,
+  WholePercentOption,
+} from '../engine/types';
 
 const AGE_BAND_LABELS: Record<ResolvedAgeBand, string> = {
   under50: 'Under 50',
@@ -164,6 +169,86 @@ export function renderResults(
     </div>
   `;
 
+  // 3b. Show the arithmetic: room → split → rounded-down regular + exact final
+  const goalLabel = target.isCustomGoal
+    ? `your ${formatCents(target.goalCents, { showZeroCents: false })} custom target${target.customGoalCappedAtLimit ? ' (capped at the IRS limit)' : ''}`
+    : `the ${formatCents(target.annualLimitCents, { showZeroCents: false })} IRS limit`;
+  let mathHtml = '';
+  if (result.status !== 'already_maxed' && result.remainingPaychecks > 0 && target.goalRemainingCents > 0) {
+    const n = result.remainingPaychecks;
+    const raw = target.goalRemainingCents / n / 100;
+    mathHtml = `
+      <div class="calc-steps">
+        <div class="result-headline-label">How this was calculated</div>
+        <ol>
+          <li>Room left: ${goalLabel} − ${formatCents(target.alreadyContributedCents)} already contributed = <strong>${formatCents(target.goalRemainingCents)}</strong></li>
+          <li>${formatCents(target.goalRemainingCents)} ÷ ${n} paycheck${n === 1 ? '' : 's'} = $${raw.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 })}</li>
+          ${
+            n > 1
+              ? `<li>Paychecks 1–${n - 1}: <strong>${formatCents(target.regularPaycheckCents)}</strong> each (rounded <em>down</em> to the cent)</li>
+          <li>Paycheck ${n} (final): ${formatCents(target.goalRemainingCents)} − ${n - 1} × ${formatCents(target.regularPaycheckCents)} = <strong>${formatCents(target.finalPaycheckCents)}</strong></li>`
+              : `<li>Single remaining paycheck: <strong>${formatCents(target.finalPaycheckCents)}</strong></li>`
+          }
+        </ol>
+      </div>`;
+  }
+
+  // 3c. Whole-percent payroll helper
+  const describeOption = (opt: WholePercentOption, label: string): string => {
+    let outcome: string;
+    if (opt.capOutPaycheckNumber !== null && opt.zeroPaychecksAfterCap > 0) {
+      outcome = `hits the IRS limit on paycheck ${opt.capOutPaycheckNumber} of ${result.remainingPaychecks}; payroll stops deferrals for ${opt.zeroPaychecksAfterCap === 1 ? 'the final paycheck' : `the last ${opt.zeroPaychecksAfterCap} paychecks`} (${formatCents(opt.trimmedCents)} would be cut off).`;
+    } else if (opt.trimmedCents > 0) {
+      outcome = `reaches the limit on the final paycheck; payroll trims ${formatCents(opt.trimmedCents)} off it. Year total ${formatCents(opt.cappedTotalCents)}.`;
+    } else if (opt.differenceVsGoalCents < 0) {
+      outcome = `year total ${formatCents(opt.cappedTotalCents)}, <strong>${formatCents(-opt.differenceVsGoalCents)} short</strong> of ${target.isCustomGoal ? 'your target' : 'the limit'}.`;
+    } else if (opt.differenceVsGoalCents > 0) {
+      outcome = `year total ${formatCents(opt.cappedTotalCents)}, ${formatCents(opt.differenceVsGoalCents)} above your target (still within the IRS limit).`;
+    } else {
+      outcome = `year total exactly ${formatCents(opt.cappedTotalCents)}.`;
+    }
+    return `
+      <div class="ledger-row">
+        <span class="ledger-row-label"><strong>${label} ${opt.percent}%</strong> = ${formatCents(opt.perPaycheckCents)} / paycheck: ${outcome}</span>
+      </div>`;
+  };
+  let wholePercentHtml = '';
+  if (result.wholePercent) {
+    const wp = result.wholePercent;
+    wholePercentHtml = `
+      <h3 style="margin-top: 1.25rem;">Payroll Only Takes Whole Percentages?</h3>
+      <p class="result-subline" style="margin-bottom: 0.5rem;">Exact rate needed: <strong>${formatPercent(wp.exactPercent, 2)}</strong> of each remaining gross paycheck.</p>
+      <div class="ledger-rows">
+        ${wp.isWhole ? describeOption(wp.roundedDown, 'Enter') : describeOption(wp.roundedDown, 'Round down to') + describeOption(wp.roundedUp, 'Round up to')}
+      </div>`;
+  } else if (grossSalaryDollars === null && result.remainingPaychecks > 0 && target.goalRemainingCents > 0) {
+    wholePercentHtml = `<p class="hint" style="margin-top: 1rem;">Payroll only accepts whole percentages? Enter your gross pay above to compare rounding down vs. up.</p>`;
+  }
+
+  // 3d. True-up risk when deferrals stop before the final paycheck
+  const trueUp: TrueUpStatus = result.match.trueUp;
+  let trueUpRiskHtml = '';
+  if (result.earlyCapOut) {
+    const e = result.earlyCapOut;
+    const why =
+      e.source === 'current_contribution'
+        ? `At your current contribution you reach the IRS limit on paycheck ${e.capOutPaycheckNumber}`
+        : `If you round up to ${result.wholePercent!.roundedUp.percent}%, you reach the IRS limit on paycheck ${e.capOutPaycheckNumber}`;
+    trueUpRiskHtml =
+      trueUp === 'yes'
+        ? `<div class="status-banner status-banner-info" style="margin-top: 0.75rem;">
+            <span aria-hidden="true">i</span>
+            <div>${why}, leaving ${e.zeroPaychecksAfterCap === 1 ? 'your final paycheck' : `${e.zeroPaychecksAfterCap} paychecks`} at $0. You said your plan makes a year-end true-up, so the missed per-paycheck match should be deposited after year-end.</div>
+          </div>`
+        : `<div class="status-banner status-banner-warn trueup-risk" role="alert" style="margin-top: 0.75rem;">
+            <span aria-hidden="true">⚠</span>
+            <div>
+              <strong>Employer match at risk:</strong> ${why}, so ${e.zeroPaychecksAfterCap === 1 ? 'your final paycheck' : `your last ${e.zeroPaychecksAfterCap} paychecks`} would carry a $0 deferral. If your plan matches per paycheck and has <strong>no year-end true-up</strong>, you also get $0 match on ${e.zeroPaychecksAfterCap === 1 ? 'that paycheck' : 'those paychecks'}.
+              Spread contributions across every paycheck, or confirm true-up with your plan. <a href="/401k-match-true-up/">Employer match &amp; true-up explained →</a>
+            </div>
+          </div>`;
+  }
+
   // 4. Employee Split + Mandatory Roth Catch-up Flag
   const rothFlagHtml = result.rothSplit.mandatoryRothRuleApplies
     ? `<div class="status-banner status-banner-info" style="margin-top: 0.75rem;">
@@ -273,7 +358,10 @@ export function renderResults(
     ${salaryShareLine}
     <p class="result-subline">${finalNote}</p>
     ${statusBanner}
+    ${trueUpRiskHtml}
     ${progressHtml}
+    ${mathHtml}
+    ${wholePercentHtml}
 
     <h3>Employee Savings Breakdown</h3>
     <div class="ledger-rows">

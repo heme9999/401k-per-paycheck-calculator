@@ -2,6 +2,7 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,9 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="401(k) Limits When Changing Jobs Midyear in 2027"
   description="The 2027 $25,500 401(k) limit is shared across all employers. Worked example showing how to enter prior-employer YTD contributions and avoid an excess deferral."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>401(k) Limits When Changing Jobs Midyear</span>
-  </nav>
+  <Breadcrumb label="401(k) Limits When Changing Jobs Midyear" />
 
   <article class="prose">
     <h1>401(k) Limits When Changing Jobs Midyear in 2027</h1>
@@ -21,7 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Enter Prior-Employer YTD in the Calculator →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Enter Your 2027 YTD in the Calculator →</a>
     </div>
 
     <h2>Worked Example (Under 50, Changing Jobs in July)</h2>
@@ -36,11 +35,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>How to Set Your New Paycheck Amount</h2>
     <ol>
       <li>Check your final pay stub from your prior employer for 2027 Box 12 (Code D for pre-tax, Code AA for Roth) elective deferrals.</li>
-      <li>Open section <strong>C. Changed jobs or starting midyear?</strong> in the <a href="/401k-paycheck-calculator/">401(k) paycheck calculator</a> and enter that amount in <strong>Prior employer in 2027</strong>.</li>
+      <li>In the <a href="/">401(k) per paycheck calculator</a>, add that amount to anything already deferred at your new job and enter the total in <strong>Already contributed in 2027 (YTD $)</strong>.</li>
       <li>Confirm your exact number of remaining 2027 paychecks at your new job. Already over $25,500? Read <a href="/401k-excess-contribution-fix/">how to fix an excess 401(k) contribution before April 15</a>.</li>
     </ol>
     <p>
-      Each employer calculates its own match. If you will reach your limit before December at the new job, check <a href="/401k-match-true-up/">whether the new plan has a match true-up</a>. Age-band limits are listed on the <a href="/">2027 401(k) contribution limits</a> page.
+      Each employer calculates its own match. If you will reach your limit before December at the new job, check <a href="/401k-match-true-up/">whether the new plan has a match true-up</a>. Age-band limits are listed on the <a href="/2027-401k-limits/">2027 401(k) contribution limits</a> page.
     </p>
   </article>
 

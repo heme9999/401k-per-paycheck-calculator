@@ -2,6 +2,7 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,9 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="2027 401(k) Catch-Up Contributions (Age 50+): $8,500 Limit & Rules"
   description="How the 2027 $8,500 401(k) catch-up contribution works for ages 50-59 and 64+, the Dec 31 age rule, and the $155,000 mandatory Roth catch-up threshold."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>2027 401(k) Catch-Up Contributions</span>
-  </nav>
+  <Breadcrumb label="2027 401(k) Catch-Up Contributions" />
   <article class="prose">
     <h1>2027 401(k) Catch-Up Contributions (Age 50+)</h1>
     <Byline />
@@ -20,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Calculate Your 2027 Catch-Up Paycheck →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Calculate Your 2027 Catch-Up Paycheck →</a>
     </div>
 
     <h2>The December 31 Age Rule</h2>
@@ -38,7 +37,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       If your 2026 FICA wages (W-2 Box 3) from the employer sponsoring your 401(k) plan exceeded <strong>$155,000</strong>, your 2027 catch-up contributions must be designated as Roth under <a href="/roth-catch-up-high-earners/">SECURE 2.0 Section 603 (the $155,000 rule)</a>.
     </p>
     <p>
-      Catch-up amounts sit on top of the base deferral limit. See all <a href="/">2027 401(k) contribution limits</a> side by side, or use the <a href="/401k-paycheck-calculator/">401(k) paycheck calculator</a> to spread your catch-up across your remaining paychecks.
+      Catch-up amounts sit on top of the base deferral limit. See all <a href="/2027-401k-limits/">2027 401(k) contribution limits</a> side by side, or use the <a href="/">401(k) per paycheck calculator</a> to spread your catch-up across your remaining paychecks.
     </p>
   </article>
 

@@ -2,25 +2,24 @@
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Methodology, Sources & Update Policy | 2027 401(k) Limits & Calculator"
+  title="Methodology, Sources & Update Policy | 2027 401(k) Per-Paycheck Calculator"
   description="Where every 2027 401(k) figure on this site comes from (IRS Notice 2026-66, Rev. Proc. 2026-35, SSA), how each one is checked, how the paycheck calculator rounds, and when pages are updated."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Methodology &amp; Sources</span>
-  </nav>
+  <Breadcrumb label="Methodology & Sources" />
   <article class="prose">
     <h1>Methodology, Sources &amp; Update Policy</h1>
     <Byline />
     <p class="subtitle">
-      <strong>Short answer:</strong> Every limit on this site is copied from the primary IRS or SSA document, not from news coverage or other calculators. The <a href="/">2027 401(k) contribution limits</a> come from IRS Notice 2026-66. The calculator runs in your browser using integer-cent arithmetic, so it never rounds you over a limit.
+      <strong>Short answer:</strong> Every limit on this site is copied from the primary IRS or SSA document, not from news coverage or other calculators. The <a href="/2027-401k-limits/">2027 401(k) contribution limits</a> come from IRS Notice 2026-66. The calculator runs in your browser using integer-cent arithmetic, so it never rounds you over a limit.
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Open the 401(k) Paycheck Calculator →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Open the 401(k) Paycheck Calculator →</a>
     </div>
 
     <h2 id="sources">1. Primary Sources</h2>
@@ -29,6 +28,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><strong><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="noopener">IRS Rev. Proc. 2026-35</a></strong> (November 5, 2026): 2027 federal income tax brackets and standard deductions ($16,600 single, $33,200 married filing jointly, $24,925 head of household), used only for take-home estimates.</li>
       <li><strong><a href="https://www.ssa.gov/oact/cola/cbb.html" rel="noopener">SSA contribution and benefit base</a></strong> (announced October 14, 2026): $192,300 Social Security wage base for 2027.</li>
       <li><strong><a href="https://www.law.cornell.edu/uscode/text/26/414" rel="noopener">IRC section 414(v)(2)(B)(i)</a></strong>: the ages 60–63 catch-up replaces, rather than adds to, the standard catch-up and ends at age 64.</li>
+      <li><strong><a href="https://www.irs.gov/pub/irs-drop/n-23-62.pdf" rel="noopener">IRS Notice 2023-62</a></strong>: the two-year administrative transition for the SECURE 2.0 Section 603 Roth catch-up requirement (through taxable years beginning before January 1, 2026).</li>
+      <li><strong><a href="https://www.federalregister.gov/documents/2025/09/16/2025-17865/catch-up-contributions" rel="noopener">Catch-up contribution final regulations</a></strong> (90 FR 44527, September 16, 2025; effective November 17, 2025): generally apply to contributions in taxable years beginning after December 31, 2026, and measure the Roth catch-up threshold with prior-year W-2 Box 3 FICA wages.</li>
       <li><strong><a href="https://www.ecfr.gov/current/title-26/section-1.451-2" rel="noopener">26 CFR 1.451-2</a></strong> (constructive receipt): wages and deferrals count in the year they are actually paid, which decides whether a January 1, 2027 payday belongs to 2027.</li>
     </ul>
 
@@ -57,7 +58,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>6. Mandatory Roth Catch-Up Rule</h2>
     <p>
-      Under SECURE 2.0 Section 603 (final regulations September 16, 2025, effective for taxable years beginning after December 31, 2026), if 2026 W-2 Box 3 FICA wages from the plan sponsor exceeded <strong>$155,000</strong>, any catch-up contributions above $25,500 are allocated as Roth. See the <a href="/roth-catch-up-high-earners/">$155,000 Roth catch-up rule</a>.
+      If 2026 W-2 Box 3 FICA wages from the plan sponsor exceeded <strong>$155,000</strong>, the calculator allocates any catch-up contributions above $25,500 as Roth. The SECURE 2.0 Section 603 requirement has applied since 2026 (after the Notice 2023-62 transition), and the final regulations generally apply to contributions in taxable years beginning after December 31, 2026. See the <a href="/roth-catch-up-high-earners/">$155,000 Roth catch-up rule</a>.
     </p>
 
     <h2>7. What the Calculator Does Not Do</h2>

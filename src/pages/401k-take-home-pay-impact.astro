@@ -2,6 +2,7 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,9 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="How 401(k) Contributions Affect Take-Home Pay in 2027"
   description="Why pre-tax 401(k) deferrals reduce federal and state income tax withholding—but never Social Security ($192,300 wage base) or Medicare taxes."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Take-Home Pay Impact</span>
-  </nav>
+  <Breadcrumb label="Take-Home Pay Impact" />
   <article class="prose">
     <h1>How 401(k) Contributions Affect Take-Home Pay</h1>
     <Byline />
@@ -20,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Estimate Take-Home Impact in the Calculator →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Estimate Take-Home Impact in the Calculator →</a>
     </div>
 
     <h2>No FICA Tax Savings on Pre-Tax 401(k)</h2>
@@ -33,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </ul>
 
     <p>
-      Roth 401(k) contributions are taxed now, so they reduce take-home pay dollar for dollar: see <a href="/roth-vs-pretax-401k-2027/">Roth vs. pre-tax 401(k) in 2027</a>. However you split it, combined deferrals are capped by the <a href="/">2027 401(k) contribution limits</a>.
+      Roth 401(k) contributions are taxed now, so they reduce take-home pay dollar for dollar: see <a href="/roth-vs-pretax-401k-2027/">Roth vs. pre-tax 401(k) in 2027</a>. However you split it, combined deferrals are capped by the <a href="/2027-401k-limits/">2027 401(k) contribution limits</a>.
     </p>
 
     <h2>2027 Federal Income Tax Brackets (Reference Only)</h2>

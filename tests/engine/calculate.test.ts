@@ -17,6 +17,7 @@ function baseInputs(overrides: Partial<CalculatorInputs> = {}): CalculatorInputs
     hasExtraPaycheck: false,
     remainingPaychecks: 26,
     ageBand: 'under50',
+    customTargetDollars: null,
     mode: 'maxout',
     contributionUnit: 'dollars',
     contributionValue: null,

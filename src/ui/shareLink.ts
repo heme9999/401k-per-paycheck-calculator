@@ -21,6 +21,9 @@ export function encodeShareFragment(
   if (inputs.hasExtraPaycheck) params.set('extra', '1');
   params.set('rem', String(inputs.remainingPaychecks));
   if (inputs.ageBand) params.set('age', inputs.ageBand);
+  if (inputs.customTargetDollars !== null && inputs.customTargetDollars > 0) {
+    params.set('goal', String(inputs.customTargetDollars));
+  }
   params.set('mode', inputs.mode);
   params.set('roth', String(inputs.rothPercent));
   if (inputs.priorYearFicaOver155k !== null) {
@@ -81,6 +84,11 @@ export function decodeShareFragment(
   const age = params.get('age');
   if (age === 'under50' || age === '50to59or64plus' || age === '60to63') {
     (out as { ageBand: AgeBand }).ageBand = age;
+  }
+
+  const goal = Number(params.get('goal'));
+  if (params.has('goal') && Number.isFinite(goal) && goal > 0) {
+    (out as { customTargetDollars: number }).customTargetDollars = goal;
   }
 
   const mode = params.get('mode');

@@ -1341,3 +1341,55 @@ table.data-table tbody tr:last-child td {
 .disclaimer p {
   margin: 0;
 }
+
+/* Calculator: arithmetic breakdown */
+.calc-steps {
+  margin-top: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.calc-steps ol {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.calc-steps li {
+  margin-bottom: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.limits-inline {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: var(--space-2) 0;
+  margin-bottom: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.calc-footnote {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: var(--space-4);
+}
+
+/* The hidden attribute must win over component display rules (e.g. .status-banner { display: flex }) */
+[hidden] {
+  display: none !important;
+}
+
+/* Six pay-frequency options: two columns on narrow screens instead of a long single stack */
+@media (max-width: 460px) {
+  .segmented-group-wrap.segmented-group-2col {
+    grid-template-columns: 1fr 1fr;
+  }
+  .segmented-group-2col .segmented-option:nth-child(odd) {
+    border-right: 1px solid var(--hairline);
+  }
+  .segmented-group-2col .segmented-option:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}

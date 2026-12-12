@@ -2,16 +2,15 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="27 Biweekly & 53 Weekly Paychecks in 2027: How It Affects Your 401(k)"
+  title="27 Paychecks in 2027 (or 53 Weekly): 401(k) Max-Out Impact"
   description="January 1, 2027 is a Friday—creating 27 biweekly or 53 weekly paychecks if your first payday is Jan 1. Learn how constructive receipt (26 CFR 1.451-2) and holiday pay shifts work."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>27 Biweekly &amp; 53 Weekly Paychecks in 2027</span>
-  </nav>
+  <Breadcrumb label="27 Biweekly & 53 Weekly Paychecks in 2027" />
   <article class="prose">
     <h1>27 Biweekly &amp; 53 Weekly Paychecks in 2027</h1>
     <Byline />
@@ -20,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Check 27 vs. 26 Paychecks in the Calculator →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Check 27 vs. 26 Paychecks in the Calculator →</a>
     </div>
 
     <h2>Why the January 1 Holiday Matters (Constructive Receipt)</h2>
@@ -39,7 +38,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li><strong>Ages 60–63 ($37,250):</strong> $1,432.69 (26 paychecks) vs. <strong>$1,379.62*</strong> (27 paychecks)</li>
     </ul>
     <p>
-      These amounts are based on the <a href="/">2027 401(k) contribution limits</a> from IRS Notice 2026-66. Weekly, semi-monthly, and monthly amounts are in <a href="/how-much-401k-per-paycheck-to-max-out-2027/">how much to contribute per paycheck to max out</a>.
+      These amounts are based on the <a href="/2027-401k-limits/">2027 401(k) contribution limits</a> from IRS Notice 2026-66. Weekly, semi-monthly, and monthly amounts are in <a href="/how-much-401k-per-paycheck-to-max-out-2027/">how much to contribute per paycheck to max out</a>.
     </p>
   </article>
 

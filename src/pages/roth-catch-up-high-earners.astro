@@ -2,36 +2,42 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
   title="2027 Mandatory Roth Catch-Up Rule ($155,000 FICA Wage Threshold)"
-  description="SECURE 2.0 Section 603 takes effect for 2027: participants whose 2026 W-2 Box 3 FICA wages exceeded $155,000 must make 401(k) catch-up contributions as Roth."
+  description="In 2027, 401(k) participants age 50+ whose 2026 W-2 Box 3 FICA wages exceeded $155,000 must make catch-up contributions as Roth. Timeline of SECURE 2.0 Section 603, the 2026 start, and the final regulations."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Mandatory Roth Catch-Up ($155,000 Rule)</span>
-  </nav>
+  <Breadcrumb label="Mandatory Roth Catch-Up ($155,000 Rule)" />
   <article class="prose">
     <h1>Mandatory Roth Catch-Up for High Earners ($155,000 Rule)</h1>
     <Byline />
     <p class="subtitle">
-      <strong>Short answer:</strong> Under SECURE 2.0 Section 603 (final regulations published September 16, 2025, effective for taxable years beginning after December 31, 2026), if your 2026 FICA wages (W-2 Box 3) from the employer sponsoring your plan exceeded <strong>$155,000</strong>, your 2027 catch-up contributions must be Roth.
+      <strong>Short answer:</strong> If your 2026 FICA wages (W-2 Box 3) from the employer sponsoring your plan exceeded <strong>$155,000</strong>, your 2027 catch-up contributions must be Roth. The rule comes from SECURE 2.0 Section 603. After a two-year IRS transition it has applied since 2026 (when the threshold was $150,000), and 2027 is the first year the IRS final regulations generally apply.
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Check Your Roth Split in the Calculator →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Check Your Roth Split in the Calculator →</a>
     </div>
+
+    <h2>Timeline: 2026 Start, 2027 Final Regulations</h2>
+    <ul>
+      <li><strong>2024–2025, transition period:</strong> SECURE 2.0 Section 603 applied on paper from 2024, but <a href="https://www.irs.gov/pub/irs-drop/n-23-62.pdf" rel="noopener">IRS Notice 2023-62</a> set a two-year administrative transition. Until taxable years beginning after December 31, 2025, catch-up contributions were treated as compliant even if they were not designated Roth.</li>
+      <li><strong>2026, the requirement starts:</strong> the Roth catch-up requirement applies, based on 2025 FICA wages over <strong>$150,000</strong>. Plans follow a reasonable, good-faith interpretation of the statute while the final regulations are not yet generally applicable.</li>
+      <li><strong>2027, final regulations apply:</strong> the <a href="https://www.federalregister.gov/documents/2025/09/16/2025-17865/catch-up-contributions" rel="noopener">final regulations</a> (published September 16, 2025, 90 FR 44527; effective November 17, 2025) generally apply to contributions in taxable years beginning after December 31, 2026. The threshold is adjusted to <strong>$155,000</strong> of 2026 FICA wages (<a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener">IRS Notice 2026-66</a>).</li>
+    </ul>
 
     <h2>Key Details of the $155,000 Threshold</h2>
     <ul>
-      <li><strong>Which wages count:</strong> Prior-year (2026) FICA wages shown in <strong>W-2 Box 3</strong> from the employer sponsoring the 401(k) plan—not total household income and not wages from an unrelated prior employer.</li>
+      <li><strong>Which wages count:</strong> Prior-year (2026) FICA wages shown in <strong>W-2 Box 3</strong> (Social Security wages, the measure the final regulations use) from the employer sponsoring the 401(k) plan: not total household income and not wages from an unrelated prior employer.</li>
       <li><strong>No FICA wages:</strong> If you had no FICA wages from that employer in 2026 (for example, certain self-employed or governmental employees not subject to Social Security tax), the mandatory Roth rule does not apply.</li>
       <li><strong>Base $25,500 is still your choice:</strong> The mandatory Roth requirement applies only to the catch-up portion above $25,500 (<a href="/401k-catch-up-2027/">$8,500 for 50–59/64+</a>, or <a href="/401k-super-catch-up-60-63-2027/">$11,750 for 60–63</a>). You can still make the first $25,500 pre-tax.</li>
       <li><strong>If your plan does not offer Roth:</strong> High earners subject to the $155,000 rule cannot make catch-up contributions unless the plan adds a Roth option.</li>
     </ul>
     <p>
-      The $155,000 threshold is set in IRS Notice 2026-66 alongside the other <a href="/">2027 401(k) contribution limits</a>. Weighing Roth for the rest of your deferrals too? See <a href="/roth-vs-pretax-401k-2027/">Roth vs. pre-tax 401(k) in 2027</a>.
+      The $155,000 threshold is set in IRS Notice 2026-66 alongside the other <a href="/2027-401k-limits/">2027 401(k) contribution limits</a>. Weighing Roth for the rest of your deferrals too? See <a href="/roth-vs-pretax-401k-2027/">Roth vs. pre-tax 401(k) in 2027</a>.
     </p>
   </article>
 

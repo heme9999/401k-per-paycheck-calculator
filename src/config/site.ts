@@ -3,11 +3,11 @@ import type { SupportedYear } from './limits';
 export const CURRENT_YEAR: SupportedYear = 2027;
 
 export const SITE = {
-  name: '2027 401(k) Limits & Paycheck Calculator',
-  shortName: '2027 401(k) Limits & Calculator',
+  name: '2027 401(k) Per-Paycheck Calculator',
+  shortName: '2027 401(k) Calculator',
   // Single source of truth for the production origin: `site` in astro.config.mjs.
   url: (import.meta.env.SITE ?? 'https://401k-per-paycheck-calculator.pages.dev').replace(/\/$/, ''),
-  lastUpdated: '2026-12-07',
+  lastUpdated: '2026-12-12',
   language: 'en-US',
 } as const;
 
@@ -26,7 +26,23 @@ export const AUTHOR: {
   url: null,
 };
 
-export const CALCULATOR_PATH = '/401k-paycheck-calculator/';
+/**
+ * Date each page's content last changed in a meaningful way (not every link
+ * tweak). Drives the byline, footer, and sitemap <lastmod>, so lastmod never
+ * depends on build time or git history (Cloudflare Pages builds use a shallow clone).
+ */
+const DEFAULT_PAGE_UPDATED = '2026-12-07';
+const PAGE_UPDATED: Readonly<Record<string, string>> = {
+  '/': '2026-12-12',
+  '/2027-401k-limits/': '2026-12-12',
+  '/roth-catch-up-high-earners/': '2026-12-12',
+  '/401k-limit-changing-jobs/': '2026-12-12',
+  '/methodology/': '2026-12-12',
+};
+
+export function pageUpdated(path: string): string {
+  return PAGE_UPDATED[path] ?? DEFAULT_PAGE_UPDATED;
+}
 
 export interface NavGuideLink {
   readonly href: string;
@@ -37,7 +53,7 @@ export interface NavGuideLink {
 export const INNER_GUIDES: readonly NavGuideLink[] = [
   {
     href: '/2027-401k-limits/',
-    title: '401(k) Max Contribution 2027 (Full Table)',
+    title: '2027 401(k) Contribution Limits (Full Table)',
     summary: 'Official IRS Notice 2026-66 limits: $25,500 base, $34,000 at 50+, $37,250 at 60–63, and $75,000 total 415(c).',
   },
   {

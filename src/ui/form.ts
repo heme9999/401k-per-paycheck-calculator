@@ -15,6 +15,41 @@ import type {
 import { decodeShareFragment } from './shareLink';
 import { formatDollarString, parseNumericInput } from './validate';
 
+/** Radio values for the six pay-frequency options. */
+type FrequencyChoice =
+  | 'weekly'
+  | 'weekly53'
+  | 'biweekly'
+  | 'biweekly27'
+  | 'semimonthly'
+  | 'monthly';
+
+export function parseFrequencyChoice(value: string | null | undefined): {
+  payFrequency: PayFrequency;
+  hasExtraPaycheck: boolean;
+} {
+  switch (value) {
+    case 'weekly':
+      return { payFrequency: 'weekly', hasExtraPaycheck: false };
+    case 'weekly53':
+      return { payFrequency: 'weekly', hasExtraPaycheck: true };
+    case 'biweekly27':
+      return { payFrequency: 'biweekly', hasExtraPaycheck: true };
+    case 'semimonthly':
+      return { payFrequency: 'semimonthly', hasExtraPaycheck: false };
+    case 'monthly':
+      return { payFrequency: 'monthly', hasExtraPaycheck: false };
+    default:
+      return { payFrequency: 'biweekly', hasExtraPaycheck: false };
+  }
+}
+
+function toFrequencyChoice(freq: PayFrequency, extra: boolean): FrequencyChoice {
+  if (freq === 'weekly') return extra ? 'weekly53' : 'weekly';
+  if (freq === 'biweekly') return extra ? 'biweekly27' : 'biweekly';
+  return freq;
+}
+
 export function readFormInputs(form: HTMLFormElement): CalculatorInputs {
   const getRadio = (name: string): string | null => {
     const checked = form.querySelector<HTMLInputElement>(
@@ -29,10 +64,7 @@ export function readFormInputs(form: HTMLFormElement): CalculatorInputs {
     return parseNumericInput(el.value);
   };
 
-  const payFrequency = (getRadio('pay-frequency') || 'biweekly') as PayFrequency;
-  const extraCheckbox = form.querySelector<HTMLInputElement>('#extra-paycheck');
-  const hasExtraPaycheck =
-    supportsExtraPaycheck(payFrequency) && Boolean(extraCheckbox?.checked);
+  const { payFrequency, hasExtraPaycheck } = parseFrequencyChoice(getRadio('pay-frequency'));
 
   const standardPeriods = getStandardPayPeriods(payFrequency, hasExtraPaycheck);
   const remRaw = getNum('remaining-paychecks');
@@ -61,23 +93,35 @@ export function readFormInputs(form: HTMLFormElement): CalculatorInputs {
     ficaRaw === 'yes' ? true : ficaRaw === 'no' ? false : null;
 
   const ytdRaw = getNum('ytd-current');
-  const priorRaw = getNum('prior-employer');
+  const customRaw = getNum('custom-target');
+
+  // Gross pay may be entered per paycheck; the engine works from an annual figure.
+  const grossRaw = getNum('gross-salary');
+  const salaryUnit = getRadio('salary-unit') === 'paycheck' ? 'paycheck' : 'annual';
+  const grossSalaryDollars =
+    grossRaw !== null && grossRaw > 0
+      ? salaryUnit === 'paycheck'
+        ? Math.round(grossRaw * standardPeriods * 100) / 100
+        : grossRaw
+      : null;
 
   const trueUp = (getRadio('true-up') || 'unsure') as TrueUpStatus;
 
   return {
-    grossSalaryDollars: getNum('gross-salary'),
+    grossSalaryDollars,
     payFrequency,
     hasExtraPaycheck,
     remainingPaychecks,
     ageBand,
+    customTargetDollars: customRaw !== null && customRaw > 0 ? customRaw : null,
     mode,
     contributionUnit,
     contributionValue,
     rothPercent,
     priorYearFicaOver155k,
     ytdCurrentEmployerDollars: ytdRaw !== null && ytdRaw > 0 ? ytdRaw : 0,
-    priorEmployerDollars: priorRaw !== null && priorRaw > 0 ? priorRaw : 0,
+    // Single YTD field already includes any prior-employer 2027 deferrals.
+    priorEmployerDollars: 0,
     employerMatchRatePercent: getNum('match-rate'),
     employerMatchCapPercent: getNum('match-cap'),
     trueUp,
@@ -97,10 +141,11 @@ export function applyFragmentToForm(form: HTMLFormElement, hash: string): void {
     if (el) el.checked = true;
   };
 
-  if (decoded.payFrequency) setRadio('pay-frequency', decoded.payFrequency);
-  const extraEl = form.querySelector<HTMLInputElement>('#extra-paycheck');
-  if (extraEl && decoded.hasExtraPaycheck !== undefined) {
-    extraEl.checked = decoded.hasExtraPaycheck;
+  if (decoded.payFrequency) {
+    setRadio(
+      'pay-frequency',
+      toFrequencyChoice(decoded.payFrequency, Boolean(decoded.hasExtraPaycheck)),
+    );
   }
   if (decoded.remainingPaychecks !== undefined) {
     const remEl = form.querySelector<HTMLInputElement>('#remaining-paychecks');
@@ -126,13 +171,16 @@ export function applyFragmentToForm(form: HTMLFormElement, hash: string): void {
   if (decoded.priorYearFicaOver155k !== undefined) {
     setRadio('fica-155k', decoded.priorYearFicaOver155k ? 'yes' : 'no');
   }
-  if (decoded.ytdCurrentEmployerDollars !== undefined) {
+  // Older links carried current-employer and prior-employer YTD separately; sum them.
+  const ytdTotal =
+    (decoded.ytdCurrentEmployerDollars ?? 0) + (decoded.priorEmployerDollars ?? 0);
+  if (ytdTotal > 0) {
     const ytdEl = form.querySelector<HTMLInputElement>('#ytd-current');
-    if (ytdEl) ytdEl.value = formatDollarString(decoded.ytdCurrentEmployerDollars);
+    if (ytdEl) ytdEl.value = formatDollarString(ytdTotal);
   }
-  if (decoded.priorEmployerDollars !== undefined) {
-    const pEl = form.querySelector<HTMLInputElement>('#prior-employer');
-    if (pEl) pEl.value = formatDollarString(decoded.priorEmployerDollars);
+  if (decoded.customTargetDollars !== undefined && decoded.customTargetDollars !== null) {
+    const ctEl = form.querySelector<HTMLInputElement>('#custom-target');
+    if (ctEl) ctEl.value = formatDollarString(decoded.customTargetDollars);
   }
   if (decoded.trueUp) setRadio('true-up', decoded.trueUp);
   if (decoded.grossSalaryDollars !== undefined && decoded.grossSalaryDollars !== null) {
@@ -145,25 +193,32 @@ export function syncConditionalControls(form: HTMLFormElement): void {
   const freqEl = form.querySelector<HTMLInputElement>(
     'input[name="pay-frequency"]:checked',
   );
-  const freq = (freqEl?.value || 'biweekly') as PayFrequency;
+  const { payFrequency: freq, hasExtraPaycheck } = parseFrequencyChoice(freqEl?.value);
   const extraWrap = form.querySelector<HTMLElement>('#extra-paycheck-wrap');
-  const extraCheckbox = form.querySelector<HTMLInputElement>('#extra-paycheck');
-  const extraLabel = form.querySelector<HTMLElement>('#extra-paycheck-label');
+  const extraNotice = form.querySelector<HTMLElement>('#extra-paycheck-notice');
   const remInput = form.querySelector<HTMLInputElement>('#remaining-paychecks');
 
   const supportsExtra = supportsExtraPaycheck(freq);
   if (extraWrap) extraWrap.hidden = !supportsExtra;
-  if (extraLabel) {
-    extraLabel.textContent =
-      freq === 'weekly'
-        ? `53 paychecks in ${CURRENT_YEAR} (first payday Jan 1, ${CURRENT_YEAR})`
-        : `27 paychecks in ${CURRENT_YEAR} (first payday Jan 1, ${CURRENT_YEAR})`;
+  if (extraNotice) extraNotice.hidden = !hasExtraPaycheck;
+
+  // Gross pay label follows the annual / per-paycheck toggle
+  const salaryUnit =
+    form.querySelector<HTMLInputElement>('input[name="salary-unit"]:checked')?.value ===
+    'paycheck'
+      ? 'paycheck'
+      : 'annual';
+  const salaryLabel = form.querySelector<HTMLElement>('#gross-salary-label');
+  const salaryInput = form.querySelector<HTMLInputElement>('#gross-salary');
+  if (salaryLabel) {
+    salaryLabel.textContent =
+      salaryUnit === 'paycheck' ? 'Gross pay per paycheck' : 'Annual gross salary';
+  }
+  if (salaryInput) {
+    salaryInput.placeholder = salaryUnit === 'paycheck' ? 'e.g. 3,650' : 'e.g. 95,000';
   }
 
-  const totalPeriods = getStandardPayPeriods(
-    freq,
-    supportsExtra && Boolean(extraCheckbox?.checked),
-  );
+  const totalPeriods = getStandardPayPeriods(freq, hasExtraPaycheck);
   if (remInput) {
     remInput.max = String(totalPeriods);
     if (remInput.dataset.userEdited !== 'true') {

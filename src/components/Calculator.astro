@@ -12,6 +12,7 @@ const initialInputs: CalculatorInputs = {
   hasExtraPaycheck: false,
   remainingPaychecks: 26,
   ageBand: null,
+  customTargetDollars: null,
   mode: 'maxout',
   contributionUnit: 'percent',
   contributionValue: null,
@@ -29,7 +30,7 @@ const initialInputs: CalculatorInputs = {
 const initialResult = calculate(initialInputs, limits);
 ---
 
-<section aria-label="401(k) Per-Paycheck Calculator" class="calc-grid">
+<section id="calculator" aria-label="401(k) Per-Paycheck Calculator" class="calc-grid">
   <div class="card">
     <form id="calc-form" novalidate>
       <!-- Group A: Your pay -->
@@ -38,15 +39,23 @@ const initialResult = calculate(initialInputs, limits);
 
         <div class="field">
           <fieldset class="segmented">
-            <legend class="fieldset-legend">Pay frequency</legend>
-            <div class="segmented-group segmented-group-wrap">
+            <legend class="fieldset-legend">Pay frequency (paychecks in 2027)</legend>
+            <div class="segmented-group segmented-group-wrap segmented-group-2col">
               <div class="segmented-option">
                 <input type="radio" id="freq-weekly" name="pay-frequency" value="weekly" />
                 <label for="freq-weekly">Weekly (52)</label>
               </div>
               <div class="segmented-option">
+                <input type="radio" id="freq-weekly53" name="pay-frequency" value="weekly53" />
+                <label for="freq-weekly53">Weekly (53, Jan 1 start)</label>
+              </div>
+              <div class="segmented-option">
                 <input type="radio" id="freq-biweekly" name="pay-frequency" value="biweekly" checked />
                 <label for="freq-biweekly">Biweekly (26)</label>
+              </div>
+              <div class="segmented-option">
+                <input type="radio" id="freq-biweekly27" name="pay-frequency" value="biweekly27" />
+                <label for="freq-biweekly27">Biweekly (27, Jan 1 start)</label>
               </div>
               <div class="segmented-option">
                 <input type="radio" id="freq-semimonthly" name="pay-frequency" value="semimonthly" />
@@ -60,18 +69,17 @@ const initialResult = calculate(initialInputs, limits);
           </fieldset>
         </div>
 
-        <div class="field" id="extra-paycheck-wrap">
-          <div class="checkbox-row">
-            <input type="checkbox" id="extra-paycheck" name="extra-paycheck" />
-            <label for="extra-paycheck" id="extra-paycheck-label">
-              27 paychecks in 2027 (first payday Jan 1, 2027)
-            </label>
+        <div class="status-banner status-banner-warn" id="extra-paycheck-notice" hidden>
+          <span aria-hidden="true">!</span>
+          <div>
+            <strong>Only if your first 2027 payday is Friday, January 1.</strong> If your employer moves that payday to December 31, 2026 because of the holiday, it counts toward 2026 under constructive receipt (26 CFR 1.451-2), leaving you 26 biweekly / 52 weekly paydays in 2027.
+            <a href="/27-paychecks-401k-2027/">How 27-paycheck years work →</a>
           </div>
-          <span class="hint" style="margin-bottom: 0.25rem;">
-            Counts 27 biweekly / 53 weekly paydays only if your first 2027 payday is Fri, Jan 1, 2027.
-          </span>
+        </div>
+
+        <div class="field" id="extra-paycheck-wrap">
           <details class="why-inline">
-            <summary>Why? Check your first 2027 payday</summary>
+            <summary>Not sure if you get 27 (or 53)? Check your first 2027 payday</summary>
             <div class="why-inline-body">
               <p style="margin-bottom: 0.5rem;">
                 2027 is not a leap year and Jan 1, 2027 is a Friday. Biweekly schedules have 27 paydays (and weekly have 53) only if your first 2027 payday is Jan 1. Because Jan 1 is a holiday, some employers pay Dec 31, 2026 (2026 income under 26 CFR 1.451-2).
@@ -111,11 +119,48 @@ const initialResult = calculate(initialInputs, limits);
               </div>
             </div>
           </fieldset>
+          <span class="hint" style="margin-top: 0.25rem;">Ages 60–63: the $11,750 super catch-up <strong>replaces</strong> the $8,500 catch-up; it does not stack.</span>
         </div>
 
         <div class="field">
-          <label for="gross-salary">Annual gross salary (optional for dollar math)</label>
-          <span class="hint" id="salary-hint">Needed for % of pay, employer match, and take-home estimates.</span>
+          <label for="custom-target">Custom annual target (optional)</label>
+          <span class="hint" id="custom-target-hint">Leave blank to max out. Capped at your age band’s IRS limit.</span>
+          <div class="input-wrap has-prefix">
+            <span class="input-affix input-affix-prefix" aria-hidden="true">$</span>
+            <input
+              type="text"
+              id="custom-target"
+              name="custom-target"
+              inputmode="decimal"
+              placeholder="e.g. 20,000"
+              data-numeric="dollar"
+              data-min="1"
+              data-error="custom-target-error"
+              data-error-text="Enter an amount above $0, or leave blank."
+              aria-describedby="custom-target-hint"
+            />
+          </div>
+          <div id="custom-target-error" class="error-msg">
+            <span role="img" aria-label="Error">⚠</span> Enter an amount above $0, or leave blank.
+          </div>
+        </div>
+
+        <div class="field">
+          <fieldset class="segmented" style="margin-bottom: 0.5rem;">
+            <legend class="fieldset-legend">Gross pay (optional: unlocks % of pay, whole-% payroll helper, match)</legend>
+            <div class="segmented-group">
+              <div class="segmented-option">
+                <input type="radio" id="salary-unit-annual" name="salary-unit" value="annual" checked />
+                <label for="salary-unit-annual">Annual salary</label>
+              </div>
+              <div class="segmented-option">
+                <input type="radio" id="salary-unit-paycheck" name="salary-unit" value="paycheck" />
+                <label for="salary-unit-paycheck">Per paycheck</label>
+              </div>
+            </div>
+          </fieldset>
+          <label for="gross-salary" id="gross-salary-label">Annual gross salary</label>
+          <span class="hint" id="salary-hint">Before taxes and deductions.</span>
           <div class="input-wrap has-prefix">
             <span class="input-affix input-affix-prefix" aria-hidden="true">$</span>
             <input
@@ -255,56 +300,35 @@ const initialResult = calculate(initialInputs, limits);
         </div>
       </div>
 
-      <!-- Group C: Changed jobs or starting midyear -->
-      <details class="disclosure">
-        <summary>C. Changed jobs or starting midyear?</summary>
-        <div class="disclosure-body">
-          <div class="field-row field-row-2 field">
-            <div>
-              <label for="ytd-current">YTD at current employer</label>
-              <div class="input-wrap has-prefix">
-                <span class="input-affix input-affix-prefix" aria-hidden="true">$</span>
-                <input
-                  type="text"
-                  id="ytd-current"
-                  name="ytd-current"
-                  inputmode="decimal"
-                  value="0"
-                  data-numeric="dollar"
-                  data-min="0"
-                  data-error="ytd-error"
-                  data-error-text="Enter $0 or more."
-                />
-              </div>
-              <div id="ytd-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Enter $0 or more.
-              </div>
+      <!-- Group C: Already contributed / midyear -->
+      <div class="form-section">
+        <h2 class="form-section-title">C. Already Contributed This Year?</h2>
+        <div class="field-row field-row-2 field">
+          <div>
+            <label for="ytd-current">Already contributed in 2027 (YTD $)</label>
+            <span class="hint" id="ytd-hint">Include 2027 deferrals at a prior employer: the limit is per person, not per plan.</span>
+            <div class="input-wrap has-prefix">
+              <span class="input-affix input-affix-prefix" aria-hidden="true">$</span>
+              <input
+                type="text"
+                id="ytd-current"
+                name="ytd-current"
+                inputmode="decimal"
+                value="0"
+                data-numeric="dollar"
+                data-min="0"
+                data-error="ytd-error"
+                data-error-text="Enter $0 or more."
+                aria-describedby="ytd-hint"
+              />
             </div>
-            <div>
-              <label for="prior-employer">Prior employer in 2027</label>
-              <div class="input-wrap has-prefix">
-                <span class="input-affix input-affix-prefix" aria-hidden="true">$</span>
-                <input
-                  type="text"
-                  id="prior-employer"
-                  name="prior-employer"
-                  inputmode="decimal"
-                  value="0"
-                  data-numeric="dollar"
-                  data-min="0"
-                  data-error="prior-error"
-                  data-error-text="Enter $0 or more."
-                />
-              </div>
-              <div id="prior-error" class="error-msg">
-                <span role="img" aria-label="Error">⚠</span> Enter $0 or more.
-              </div>
+            <div id="ytd-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Enter $0 or more.
             </div>
           </div>
-
-          <div class="field">
-            <label for="remaining-paychecks">Remaining 2027 paychecks</label>
-            <span class="hint">Confirm your actual remaining 2027 paydays (including the final December check).</span>
+          <div>
+            <label for="remaining-paychecks">Remaining paychecks in 2027</label>
+            <span class="hint" id="remaining-hint">Defaults to the full year for your pay frequency. Count the final December check.</span>
             <input
               type="number"
               id="remaining-paychecks"
@@ -314,10 +338,12 @@ const initialResult = calculate(initialInputs, limits);
               step="1"
               value="26"
               inputmode="numeric"
+              aria-describedby="remaining-hint"
             />
           </div>
         </div>
-      </details>
+        <p class="hint" style="margin: 0;">Changing jobs midyear? <a href="/401k-limit-changing-jobs/">Worked example →</a></p>
+      </div>
 
       <!-- Group D: Employer match -->
       <details class="disclosure" id="employer-match-disclosure">
@@ -480,7 +506,7 @@ const initialResult = calculate(initialInputs, limits);
     });
 
     // Reset userEdited when user explicitly switches pay frequency or 27/53 toggle
-    form.querySelectorAll('input[name="pay-frequency"], #extra-paycheck').forEach((el) => {
+    form.querySelectorAll('input[name="pay-frequency"]').forEach((el) => {
       el.addEventListener('change', () => {
         if (remInput) delete remInput.dataset.userEdited;
       });

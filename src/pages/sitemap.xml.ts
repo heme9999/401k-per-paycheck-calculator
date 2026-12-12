@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { SITE } from '../config/site';
+import { SITE, pageUpdated } from '../config/site';
 
 // Every .astro page in src/pages becomes a sitemap entry, so new pages are
 // picked up automatically. Utility pages are listed last.
@@ -22,7 +22,7 @@ export const GET: APIRoute = () => {
     });
 
   const urls = paths
-    .map((p) => `  <url><loc>${SITE.url}${p}</loc><lastmod>${SITE.lastUpdated}</lastmod></url>`)
+    .map((p) => `  <url><loc>${SITE.url}${p}</loc><lastmod>${pageUpdated(p)}</lastmod></url>`)
     .join('\n');
 
   return new Response(

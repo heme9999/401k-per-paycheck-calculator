@@ -4,11 +4,13 @@ import { ALL_AGE_BANDS } from './limits';
 import { summarizeEmployerMatch } from './match';
 import { toCents } from './money';
 import { getStandardPayPeriods } from './payPeriods';
+import { computeWholePercentOptions } from './wholePercent';
 import { computeRothSplit } from './rothSplit';
 import { computeTakeHomeEstimate } from './takeHome';
 import type {
   CalculationResult,
   CalculatorInputs,
+  EarlyCapOut,
   TargetBreakdown,
 } from './types';
 
@@ -43,6 +45,12 @@ export function calculate(
     Math.max(0, toCents(inputs.ytdCurrentEmployerDollars)) +
     Math.max(0, toCents(inputs.priorEmployerDollars));
 
+  const customTargetCents =
+    inputs.customTargetDollars !== null && inputs.customTargetDollars > 0
+      ? toCents(inputs.customTargetDollars)
+      : null;
+
+  // A custom goal only applies once an age band is chosen (it is capped at that band's limit).
   const allTargets: TargetBreakdown[] = ALL_AGE_BANDS.map((band) =>
     buildTargetBreakdown({
       ageBand: band,
@@ -50,6 +58,7 @@ export function calculate(
       alreadyContributedCents,
       remainingPaychecks,
       grossPaycheckCents,
+      customTargetCents: inputs.ageBand === band ? customTargetCents : null,
     }),
   );
 
@@ -112,6 +121,47 @@ export function calculate(
       ? (projection.regularPaycheckCents / grossPaycheckCents) * 100
       : null;
 
+  const wholePercent =
+    selectedTarget !== null
+      ? computeWholePercentOptions({
+          goalRemainingCents: selectedTarget.goalRemainingCents,
+          limitRoomCents: selectedTarget.remainingRoomCents,
+          alreadyContributedCents,
+          goalCents: selectedTarget.goalCents,
+          remainingPaychecks,
+          grossPaycheckCents,
+        })
+      : null;
+
+  // Early cap-out: the IRS limit is reached before the final remaining paycheck,
+  // leaving later paychecks with $0 employee deferral (and $0 per-paycheck match).
+  let earlyCapOut: EarlyCapOut | null = null;
+  if (selectedTarget !== null && inputs.mode === 'check') {
+    const lastIdx = projection.schedule.length - 1;
+    const capIdx = projection.schedule.findIndex(
+      (row) => row.cumulativeEmployeeCents >= selectedTarget.annualLimitCents,
+    );
+    if (capIdx >= 0 && capIdx < lastIdx) {
+      earlyCapOut = {
+        source: 'current_contribution',
+        capOutPaycheckNumber: capIdx + 1,
+        zeroPaychecksAfterCap: lastIdx - capIdx,
+      };
+    }
+  }
+  if (
+    earlyCapOut === null &&
+    wholePercent !== null &&
+    wholePercent.roundedUp.capOutPaycheckNumber !== null &&
+    wholePercent.roundedUp.zeroPaychecksAfterCap > 0
+  ) {
+    earlyCapOut = {
+      source: 'whole_percent_up',
+      capOutPaycheckNumber: wholePercent.roundedUp.capOutPaycheckNumber,
+      zeroPaychecksAfterCap: wholePercent.roundedUp.zeroPaychecksAfterCap,
+    };
+  }
+
   return {
     limits,
     totalPayPeriodsInYear,
@@ -134,5 +184,7 @@ export function calculate(
     match,
     takeHome,
     schedule: projection.schedule,
+    wholePercent,
+    earlyCapOut,
   };
 }

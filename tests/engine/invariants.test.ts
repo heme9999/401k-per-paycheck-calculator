@@ -12,6 +12,7 @@ const inputsArb: fc.Arbitrary<CalculatorInputs> = fc.record({
   hasExtraPaycheck: fc.boolean(),
   remainingPaychecks: fc.integer({ min: 0, max: 53 }),
   ageBand: fc.constantFrom('under50', '50to59or64plus', '60to63'),
+  customTargetDollars: fc.option(fc.integer({ min: 1, max: 50_000 }), { nil: null }),
   mode: fc.constantFrom('maxout', 'check'),
   contributionUnit: fc.constantFrom('percent', 'dollars'),
   contributionValue: fc.option(fc.integer({ min: 0, max: 5_000 }), { nil: null }),
@@ -61,6 +62,40 @@ describe('engine invariants (fast-check)', () => {
 
         // 5. Schedule length matches clamped remaining paychecks
         expect(result.schedule).toHaveLength(result.remainingPaychecks);
+
+        // 6. Custom goal never exceeds the IRS limit; max-out never overshoots the goal
+        expect(target.goalCents).toBeLessThanOrEqual(target.annualLimitCents);
+        if (inputs.mode === 'maxout') {
+          expect(result.cappedProjectedAnnualEmployeeCents).toBeLessThanOrEqual(
+            Math.max(target.goalCents, target.alreadyContributedCents),
+          );
+        }
+
+        // 7. Whole-percent helper: payroll-capped totals never exceed the limit,
+        //    rounding down never lands above rounding up, cap-out lies within the schedule
+        const wp = result.wholePercent;
+        if (wp) {
+          for (const opt of [wp.roundedDown, wp.roundedUp]) {
+            expect(opt.cappedTotalCents).toBeLessThanOrEqual(
+              Math.max(target.annualLimitCents, target.alreadyContributedCents),
+            );
+            expect(opt.trimmedCents).toBeGreaterThanOrEqual(0);
+            if (opt.capOutPaycheckNumber !== null) {
+              expect(opt.capOutPaycheckNumber).toBeGreaterThanOrEqual(1);
+              expect(opt.capOutPaycheckNumber).toBeLessThanOrEqual(result.remainingPaychecks);
+            }
+          }
+          expect(wp.roundedDown.percent).toBeLessThanOrEqual(wp.roundedUp.percent);
+          expect(wp.roundedDown.uncappedTotalCents).toBeLessThanOrEqual(
+            wp.roundedUp.uncappedTotalCents,
+          );
+        }
+
+        // 8. Early cap-out, when flagged, leaves at least one later paycheck at $0
+        if (result.earlyCapOut) {
+          expect(result.earlyCapOut.zeroPaychecksAfterCap).toBeGreaterThan(0);
+          expect(result.earlyCapOut.capOutPaycheckNumber).toBeLessThan(result.remainingPaychecks);
+        }
       }),
       { numRuns: 300 },
     );

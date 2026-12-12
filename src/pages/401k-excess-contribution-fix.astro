@@ -2,6 +2,7 @@
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,9 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="How to Fix Excess 401(k) Contributions in 2027 (April 15 Rule)"
   description="Contributed over $25,500 ($34,000 at 50+, $37,250 at 60-63) in 2027? Request a corrective distribution before April 15, 2028 to avoid double taxation."
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>Fix Excess 401(k) Contributions</span>
-  </nav>
+  <Breadcrumb label="Fix Excess 401(k) Contributions" />
 
   <article class="prose">
     <h1>How to Fix Excess 401(k) Contributions</h1>
@@ -21,7 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Check If You Are Over the Limit →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Check If You Are Over the Limit →</a>
     </div>
 
     <h2>Common Ways People Over-Contribute</h2>
@@ -32,7 +31,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <h2>Step-by-Step Fix Before April 15</h2>
     <ol>
-      <li><strong>Verify Box 12 totals:</strong> Add Code D (pre-tax) and Code AA (Roth) from all 2027 W-2s and compare the total with your age band in the <a href="/">2027 401(k) contribution limits</a>.</li>
+      <li><strong>Verify Box 12 totals:</strong> Add Code D (pre-tax) and Code AA (Roth) from all 2027 W-2s and compare the total with your age band in the <a href="/2027-401k-limits/">2027 401(k) contribution limits</a>.</li>
       <li><strong>Notify your plan administrator early:</strong> Request an “excess deferral corrective distribution” (most custodians set internal deadlines in March to process before April 15).</li>
       <li><strong>Report on your return:</strong> The returned excess is taxable in 2027, and any attributable earnings are taxable in the year distributed (reported on Form 1099-R).</li>
       <li><strong>Do not miss April 15:</strong> Excess deferrals left in the plan past April 15 are taxed <em>twice</em>—once in 2027 and again when withdrawn in retirement.</li>

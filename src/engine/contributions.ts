@@ -24,6 +24,7 @@ export function buildTargetBreakdown(params: {
   readonly alreadyContributedCents: number;
   readonly remainingPaychecks: number;
   readonly grossPaycheckCents: number;
+  readonly customTargetCents?: number | null;
 }): TargetBreakdown {
   const {
     ageBand,
@@ -31,6 +32,7 @@ export function buildTargetBreakdown(params: {
     alreadyContributedCents,
     remainingPaychecks,
     grossPaycheckCents,
+    customTargetCents = null,
   } = params;
 
   const annualLimitCents = getApplicableLimitCents(limits, ageBand);
@@ -43,8 +45,14 @@ export function buildTargetBreakdown(params: {
 
   const safeAlready = Math.max(0, alreadyContributedCents);
   const remainingRoomCents = Math.max(0, annualLimitCents - safeAlready);
+  const isCustomGoal = customTargetCents !== null && customTargetCents > 0;
+  const goalCents = isCustomGoal
+    ? Math.min(customTargetCents!, annualLimitCents)
+    : annualLimitCents;
+  const customGoalCappedAtLimit = isCustomGoal && customTargetCents! > annualLimitCents;
+  const goalRemainingCents = Math.max(0, goalCents - safeAlready);
   const split = splitEvenlyWithFinalAdjustment(
-    remainingRoomCents,
+    goalRemainingCents,
     remainingPaychecks,
   );
 
@@ -61,6 +69,10 @@ export function buildTargetBreakdown(params: {
     annualAdditions415cLimitCents,
     alreadyContributedCents: safeAlready,
     remainingRoomCents,
+    goalCents,
+    isCustomGoal,
+    customGoalCappedAtLimit,
+    goalRemainingCents,
     regularPaycheckCents: split.regularCents,
     finalPaycheckCents: split.finalCents,
     regularPaycheckPercentOfPay,
@@ -163,7 +175,7 @@ export function computeScheduleAndProjection(params: {
 
   const uncappedProjectedAnnualEmployeeCents =
     mode === 'maxout'
-      ? alreadyCents + target.remainingRoomCents
+      ? alreadyCents + target.goalRemainingCents
       : alreadyCents + desiredPerPaycheckCents * safeRemaining;
 
   const schedule: PaycheckScheduleRow[] = [];

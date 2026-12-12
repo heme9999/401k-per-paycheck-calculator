@@ -2,27 +2,38 @@
 import LimitsStrip from '../components/LimitsStrip.astro';
 import RelatedGuides from '../components/RelatedGuides.astro';
 import Byline from '../components/Byline.astro';
+import FAQ, { LIMITS_FAQ_ITEMS } from '../components/FAQ.astro';
 import Disclaimer from '../components/Disclaimer.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: LIMITS_FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
 
 <BaseLayout
-  title="401(k) Max Contribution 2027: $25,500, $34,000 & $37,250 (IRS)"
-  description="The 401(k) max contribution for 2027 per IRS Notice 2026-66: $25,500 base deferral, $8,500 catch-up ($34,000), $11,750 super catch-up for ages 60-63 ($37,250), and $75,000 Section 415(c) limit."
+  title="2027 401(k) Contribution Limits: $25,500, $34,000 & $37,250 (IRS)"
+  description="2027 401(k) contribution limits and max contribution by age, per IRS Notice 2026-66: $25,500 base deferral, $8,500 catch-up ($34,000), $11,750 super catch-up for ages 60-63 ($37,250), and $75,000 Section 415(c) limit."
+  structuredData={faqSchema}
 >
-  <nav aria-label="Breadcrumb" class="breadcrumb">
-    <a href="/">Home</a> / <span>401(k) Max Contribution 2027</span>
-  </nav>
+  <Breadcrumb label="2027 401(k) Contribution Limits" />
 
   <article class="prose">
-    <h1>401(k) Max Contribution 2027: Full IRS Limits Table</h1>
+    <h1>2027 401(k) Contribution Limits &amp; Max Contribution Table</h1>
     <Byline />
     <p class="subtitle">
       <strong>Short answer:</strong> For 2027, the employee 401(k) elective deferral limit is <strong>$25,500</strong> (up from $24,500 in 2026). Workers age 50–59 or 64+ can contribute up to <strong>$34,000</strong>, and workers age 60–63 can contribute up to <strong>$37,250</strong> (IRS Notice 2026-66 / IR-2026-136, published November 12, 2026).
     </p>
 
     <div class="cta-back">
-      <a class="btn btn-primary" href="/401k-paycheck-calculator/" style="text-decoration: none;">Open the 401(k) Paycheck Calculator →</a>
+      <a class="btn btn-primary" href="/#calculator" style="text-decoration: none;">Open the 401(k) Paycheck Calculator →</a>
     </div>
 
     <LimitsStrip />
@@ -70,9 +81,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       The combined limit for employee elective deferrals, employer matching contributions, profit-sharing, and after-tax non-Roth contributions is <strong>$75,000</strong> in 2027. Catch-up contributions do not count toward the 415(c) cap, so total additions can reach <strong>$83,500</strong> at age 50+ or <strong>$86,750</strong> at ages 60–63.
     </p>
     <p>
-      For the short version with per-paycheck amounts, see the <a href="/">2027 401(k) contribution limits</a> overview. Next steps: see <a href="/how-much-401k-per-paycheck-to-max-out-2027/">what percentage of salary maxes out in 2027</a> or <a href="/roth-vs-pretax-401k-2027/">how to split Roth vs. pre-tax</a>.
+      To turn these limits into an exact amount per paycheck, use the <a href="/">2027 401(k) per paycheck calculator</a>. Next steps: see <a href="/how-much-401k-per-paycheck-to-max-out-2027/">what percentage of salary maxes out in 2027</a> or <a href="/roth-vs-pretax-401k-2027/">how to split Roth vs. pre-tax</a>.
     </p>
   </article>
+
+  <FAQ items={LIMITS_FAQ_ITEMS} heading="2027 401(k) Limits FAQ" />
 
   <Disclaimer />
 
